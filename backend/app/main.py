@@ -7,19 +7,28 @@ from collections.abc import Awaitable, Callable
 
 from fastapi import FastAPI, Request, Response
 
+from backend.app.api.demo import router as demo_router
+from backend.app.api.diagnoses import router as diagnoses_router
 from backend.app.api.health import router as health_router
+from backend.app.api.items import router as items_router
 from backend.app.config import Settings
-from backend.app.errors import ApiError, register_exception_handlers
+from backend.app.content.loader import load_content
+from backend.app.errors import ApiError, error_response, register_exception_handlers
 from backend.app.logging_setup import configure_logging, request_id_var
+from backend.app.ratelimit import InMemoryRateLimiter
 from backend.app.static import mount_spa
 
 logger = logging.getLogger("roottrace.access")
+
+MAX_BODY_BYTES = 4096
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Create and configure the single-origin RootTrace FastAPI application."""
     cfg = settings or Settings()
     configure_logging(cfg.log_level)
+
+    bundle = load_content(cfg.content_dir, cfg.reviews_dir)
 
     app = FastAPI(
         title="RootTrace API",
@@ -29,11 +38,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_url=None,
     )
     app.state.settings = cfg
+    app.state.content = bundle
+    app.state.diagnosis_limiter = InMemoryRateLimiter(max_requests=20, window_seconds=60.0)
+    app.state.exercise_limiter = InMemoryRateLimiter(max_requests=60, window_seconds=60.0)
 
     register_exception_handlers(app)
 
     @app.middleware("http")
-    async def access_log_middleware(
+    async def access_log_and_size_limit_middleware(
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
         req_id = str(uuid.uuid4())
@@ -41,6 +53,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         start = time.perf_counter()
         status_code = 500
         try:
+            content_length = request.headers.get("content-length")
+            if content_length is not None:
+                try:
+                    if int(content_length) > MAX_BODY_BYTES:
+                        resp = error_response(
+                            413, "payload_too_large", "Request body exceeds 4 KB limit."
+                        )
+                        status_code = resp.status_code
+                        resp.headers["X-Request-Id"] = req_id
+                        return resp
+                except ValueError:
+                    pass
+            body_bytes = await request.body()
+            if len(body_bytes) > MAX_BODY_BYTES:
+                resp = error_response(413, "payload_too_large", "Request body exceeds 4 KB limit.")
+                status_code = resp.status_code
+                resp.headers["X-Request-Id"] = req_id
+                return resp
+
             response = await call_next(request)
             status_code = response.status_code
             response.headers["X-Request-Id"] = req_id
@@ -59,6 +90,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             request_id_var.reset(token)
 
     app.include_router(health_router, prefix="/api/v1")
+    app.include_router(items_router, prefix="/api/v1")
+    app.include_router(demo_router, prefix="/api/v1")
+    app.include_router(diagnoses_router, prefix="/api/v1")
 
     @app.api_route(
         "/api/{rest:path}",

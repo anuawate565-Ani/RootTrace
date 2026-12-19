@@ -2,27 +2,35 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Request
 
+from backend.app.content.loader import ContentBundle
+
 router = APIRouter(tags=["health"])
 
 
 @router.get("/health")
 async def get_health(request: Request) -> dict[str, object]:
-    """Return service health, version, and non-secret runtime flags."""
+    """Return service health, version, content counts, and non-secret runtime flags."""
     settings = request.app.state.settings
+    bundle: ContentBundle = request.app.state.content
+
+    approved_edges = sum(1 for e in bundle.edges if e.status == "approved")
+    draft_edges = sum(1 for e in bundle.edges if e.status == "draft")
+    rejected_edges = sum(1 for e in bundle.edges if e.status == "rejected")
+
     return {
         "status": "ok",
         "version": settings.app_version,
-        "content_version": settings.content_version,
+        "content_version": bundle.content_version,
         "counts": {
-            "concepts": 0,
-            "misconceptions": 0,
-            "items": 0,
-            "exercises": 0,
+            "concepts": len(bundle.concepts),
+            "misconceptions": len(bundle.misconceptions),
+            "items": len(bundle.items),
+            "exercises": len(bundle.exercises),
         },
         "edges": {
-            "approved": 0,
-            "draft": 0,
-            "rejected": 0,
+            "approved": approved_edges,
+            "draft": draft_edges,
+            "rejected": rejected_edges,
         },
         "llm": {
             "enabled": settings.llm_enabled,

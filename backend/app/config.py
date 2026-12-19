@@ -47,6 +47,8 @@ class Settings(BaseSettings):
     gemini_model: str = ""
 
     frontend_dist_dir: Path = _REPO_ROOT / "frontend" / "dist"
+    content_dir: Path = _REPO_ROOT / "content"
+    reviews_dir: Path = _REPO_ROOT / "docs" / "REVIEWS"
 
     @model_validator(mode="after")
     def validate_production_llm_gate(self) -> Settings:
