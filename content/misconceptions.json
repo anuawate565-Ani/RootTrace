@@ -1,0 +1,175 @@
+{
+  "misconceptions": [
+    {
+      "id": "M01",
+      "name": "Bigger bottom number, bigger fraction",
+      "statement": "A fraction with a bigger bottom number is the bigger fraction.",
+      "observed_concept": "F5",
+      "suspected_gap": "F2",
+      "item_id": "D01",
+      "exercise_id": "E01",
+      "cues": [
+        {
+          "id": "M01_C1",
+          "pattern": "bigger (bottom|denominator)"
+        },
+        {
+          "id": "M01_C2",
+          "pattern": "(larger|greater) (denominator|bottom number)"
+        },
+        {
+          "id": "M01_C3",
+          "pattern": "{wrong_den} is (greater|bigger|larger) than {right_den}",
+          "scope": ["D01"]
+        }
+      ],
+      "student_message": "Your explanation suggests that a bigger bottom number makes a fraction bigger. Let us check what the bottom number counts.",
+      "teacher_note": "Whole-number dominance on unit fractions: student compares denominators directly instead of inverse piece size.",
+      "status": "draft",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "id": "M02",
+      "name": "Compare the top numbers only",
+      "statement": "When bottom numbers differ, the bigger top number is the bigger fraction.",
+      "observed_concept": "F5",
+      "suspected_gap": "F4",
+      "item_id": "D02",
+      "exercise_id": "E02",
+      "cues": [
+        {
+          "id": "M02_C1",
+          "pattern": "bigger top (number|numerator)"
+        },
+        {
+          "id": "M02_C2",
+          "pattern": "(higher|bigger) (top|numerator)"
+        },
+        {
+          "id": "M02_C3",
+          "pattern": "{wrong_num} is (greater|bigger|larger) than {right_num}",
+          "scope": ["D02"]
+        }
+      ],
+      "student_message": "Your explanation suggests comparing only the top numbers. Let us practise making equal-sized parts first.",
+      "teacher_note": "Student compares numerators without converting to a common denominator.",
+      "status": "draft",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "id": "M03",
+      "name": "Read a fraction as two separate numbers",
+      "statement": "A fraction like 3/5 means two separate numbers, 3 and 5.",
+      "observed_concept": "F2",
+      "suspected_gap": "F1",
+      "item_id": "D03",
+      "exercise_id": "E03",
+      "cues": [
+        {
+          "id": "M03_C1",
+          "pattern": "two (separate )?numbers"
+        },
+        {
+          "id": "M03_C2",
+          "pattern": "(separate|different) numbers"
+        },
+        {
+          "id": "M03_C3",
+          "pattern": "(three|3) and (five|5)",
+          "scope": ["D03"]
+        }
+      ],
+      "student_message": "Your explanation suggests reading 3/5 as two separate numbers. Let us look at how both numbers work together.",
+      "teacher_note": "Student treats numerator and denominator as two independent whole numbers rather than one quantity.",
+      "status": "draft",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "id": "M04",
+      "name": "Add the tops and add the bottoms",
+      "statement": "To add two fractions, add the tops and add the bottoms.",
+      "observed_concept": "F6",
+      "suspected_gap": "F4",
+      "item_id": "D04",
+      "exercise_id": "E04",
+      "cues": [
+        {
+          "id": "M04_C1",
+          "pattern": "add(ed|ing)? (the )?tops"
+        },
+        {
+          "id": "M04_C2",
+          "pattern": "add(ed|ing)? (the )?bottoms"
+        },
+        {
+          "id": "M04_C3",
+          "pattern": "tops? (and|plus) (the )?bottoms?"
+        }
+      ],
+      "student_message": "Your explanation suggests adding the tops and adding the bottoms. Let us practise matching the bottom numbers first.",
+      "teacher_note": "Classic fraction addition error: adding numerators and denominators straight across.",
+      "status": "draft",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "id": "M05",
+      "name": "Unequal pieces still make a fraction",
+      "statement": "Pieces of different sizes can still show 1/3 when one is shaded.",
+      "observed_concept": "F1",
+      "suspected_gap": "F1",
+      "item_id": "D05",
+      "exercise_id": "E05",
+      "cues": [
+        {
+          "id": "M05_C1",
+          "pattern": "different sizes"
+        },
+        {
+          "id": "M05_C2",
+          "pattern": "(pieces|parts) (can be|are) (any|different) (size|sizes)"
+        },
+        {
+          "id": "M05_C3",
+          "pattern": "(don'?t|do not|does not|doesn'?t) need to be (the )?same"
+        }
+      ],
+      "student_message": "Your explanation suggests that unequal parts can still show 1/3. Let us check why equal parts matter.",
+      "teacher_note": "Student counts shaded vs total parts without checking that all parts have equal size.",
+      "status": "draft",
+      "reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "id": "M06",
+      "name": "Adding the same amount to top and bottom",
+      "statement": "Adding the same number to the top and the bottom keeps a fraction equal.",
+      "observed_concept": "F4",
+      "suspected_gap": "F2",
+      "item_id": "D06",
+      "exercise_id": "E06",
+      "cues": [
+        {
+          "id": "M06_C1",
+          "pattern": "add(ed|ing)? (the same|one|1) (number )?to (both|the top and (the )?bottom)"
+        },
+        {
+          "id": "M06_C2",
+          "pattern": "same (number|amount) to (the )?top and (the )?bottom"
+        },
+        {
+          "id": "M06_C3",
+          "pattern": "(both|top and bottom) (go up|increase|grow) by (the same|one|1)"
+        }
+      ],
+      "student_message": "Your explanation suggests adding the same number to top and bottom keeps fractions equal. Let us check how parts change.",
+      "teacher_note": "Additive reasoning on equivalent fractions instead of multiplicative scaling of parts.",
+      "status": "draft",
+      "reviewer": null,
+      "reviewed_on": null
+    }
+  ]
+}

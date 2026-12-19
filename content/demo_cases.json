@@ -1,0 +1,44 @@
+{
+  "demo_cases": [
+    {
+      "id": "A",
+      "label": "Synthetic example: Case A (1/8 with whole-number explanation)",
+      "item_id": "D01",
+      "option_id": "A",
+      "explanation": "1/8 is greater because 8 is greater than 4.",
+      "test_only": false
+    },
+    {
+      "id": "B",
+      "label": "Synthetic example: Case B (1/4 with negated rule)",
+      "item_id": "D01",
+      "option_id": "B",
+      "explanation": "A bigger bottom number does not make a fraction bigger.",
+      "test_only": false
+    },
+    {
+      "id": "C",
+      "label": "Synthetic example: Case C (1/8 choice only, no explanation)",
+      "item_id": "D01",
+      "option_id": "A",
+      "explanation": null,
+      "test_only": false
+    },
+    {
+      "id": "D",
+      "label": "Synthetic example: Case D (test only, explanation conflicts with answer)",
+      "item_id": "D01",
+      "option_id": "B",
+      "explanation": "A bigger bottom number makes a fraction bigger.",
+      "test_only": true
+    },
+    {
+      "id": "E",
+      "label": "Synthetic example: Case E (test only, Devanagari explanation)",
+      "item_id": "D01",
+      "option_id": "A",
+      "explanation": "आठ बड़ा है",
+      "test_only": true
+    }
+  ]
+}

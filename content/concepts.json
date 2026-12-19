@@ -1,0 +1,78 @@
+{
+  "concepts": [
+    {
+      "id": "F1",
+      "name": "A fraction as equal parts of a whole"
+    },
+    {
+      "id": "F2",
+      "name": "What the top and bottom numbers count"
+    },
+    {
+      "id": "F3",
+      "name": "Fractions on a number line"
+    },
+    {
+      "id": "F4",
+      "name": "Equivalent fractions"
+    },
+    {
+      "id": "F5",
+      "name": "Comparing fractions"
+    },
+    {
+      "id": "F6",
+      "name": "Adding fractions with different bottom numbers"
+    }
+  ],
+  "edges": [
+    {
+      "from": "F1",
+      "to": "F2",
+      "rationale": "draft rationale, not reviewed.",
+      "status": "draft",
+      "reviewers": [],
+      "reviewed_on": null
+    },
+    {
+      "from": "F2",
+      "to": "F3",
+      "rationale": "draft rationale, not reviewed.",
+      "status": "draft",
+      "reviewers": [],
+      "reviewed_on": null
+    },
+    {
+      "from": "F2",
+      "to": "F4",
+      "rationale": "draft rationale, not reviewed.",
+      "status": "draft",
+      "reviewers": [],
+      "reviewed_on": null
+    },
+    {
+      "from": "F3",
+      "to": "F5",
+      "rationale": "draft rationale, not reviewed.",
+      "status": "draft",
+      "reviewers": [],
+      "reviewed_on": null
+    },
+    {
+      "from": "F4",
+      "to": "F5",
+      "rationale": "draft rationale, not reviewed.",
+      "status": "draft",
+      "reviewers": [],
+      "reviewed_on": null
+    },
+    {
+      "from": "F4",
+      "to": "F6",
+      "rationale": "draft rationale, not reviewed.",
+      "status": "draft",
+      "reviewers": [],
+      "reviewed_on": null
+    }
+  ]
+}
