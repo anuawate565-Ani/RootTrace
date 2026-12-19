@@ -18,6 +18,7 @@ from backend.app.errors import ApiError, error_response, register_exception_hand
 from backend.app.logging_setup import configure_logging, request_id_var
 from backend.app.ratelimit import InMemoryRateLimiter
 from backend.app.static import mount_spa
+from backend.app.verifier.breaker import CircuitBreaker
 
 logger = logging.getLogger("roottrace.access")
 
@@ -42,6 +43,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.content = bundle
     app.state.diagnosis_limiter = InMemoryRateLimiter(max_requests=20, window_seconds=60.0)
     app.state.exercise_limiter = InMemoryRateLimiter(max_requests=60, window_seconds=60.0)
+    app.state.verifier_breaker = CircuitBreaker(failure_threshold=3, cooldown_seconds=120.0)
 
     register_exception_handlers(app)
 

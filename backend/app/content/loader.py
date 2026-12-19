@@ -57,6 +57,7 @@ class ContentBundle:
     compiled_cues: dict[str, list[CompiledCue]]  # item_id -> compiled cues
     safety_terms: list[str]
     safety_message: str
+    verifier_prompt: str
 
 
 def _parse_content_review_log(log_path: Path) -> dict[tuple[str, str], tuple[str, str, str]]:
@@ -165,6 +166,9 @@ def load_content(content_dir: Path, reviews_dir: Path | None = None) -> ContentB
         (content_dir / "safety" / "terms.json").read_text(encoding="utf-8")
     )
     safety_message = (content_dir / "safety" / "message.md").read_text(encoding="utf-8").strip()
+    verifier_prompt = (
+        (content_dir / "prompts" / "verifier_v1.txt").read_text(encoding="utf-8").strip()
+    )
 
     graph_log_path = (reviews_dir / "graph-review-log.md") if reviews_dir else None
     content_log = (
@@ -305,4 +309,5 @@ def load_content(content_dir: Path, reviews_dir: Path | None = None) -> ContentB
         compiled_cues=compiled_cues,
         safety_terms=safety_terms_file.terms,
         safety_message=safety_message,
+        verifier_prompt=verifier_prompt,
     )

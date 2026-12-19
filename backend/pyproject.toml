@@ -38,3 +38,4 @@ explicit_package_bases = true
 [tool.pytest.ini_options]
 pythonpath = [".."]
 testpaths = ["tests"]
+markers = ["live: tests that call external APIs when credentials are present"]

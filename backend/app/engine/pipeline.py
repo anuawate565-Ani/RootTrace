@@ -1,10 +1,18 @@
 from __future__ import annotations
 
+from pathlib import Path
+from typing import Literal
+
+import httpx
+
+from backend.app.config import Settings
 from backend.app.content.loader import ContentBundle
 from backend.app.engine.aggregate import aggregate_evidence
-from backend.app.engine.clauses import split_clauses
+from backend.app.engine.clauses import find_clause_for_offset, split_clauses
 from backend.app.engine.cues import AcceptedSpan, scan_rule_cues
+from backend.app.engine.grounding import ground_verifier_span
 from backend.app.engine.language import has_devanagari
+from backend.app.engine.negation import is_negated_in_clause
 from backend.app.engine.redaction import redact
 from backend.app.engine.safety import check_safety
 from backend.app.errors import ApiError
@@ -14,9 +22,18 @@ from backend.app.schemas.diagnosis import (
     DiagnosisOut,
     ExplanationOut,
 )
+from backend.app.verifier.breaker import CircuitBreaker
+from backend.app.verifier.gemini import call_gemini_verifier, is_verifier_gate_open
 
 
-def run_diagnosis(bundle: ContentBundle, body: DiagnosisIn) -> DiagnosisOut:
+def run_diagnosis(
+    bundle: ContentBundle,
+    body: DiagnosisIn,
+    settings: Settings | None = None,
+    breaker: CircuitBreaker | None = None,
+    privacy_doc_path: Path | None = None,
+    verifier_transport: httpx.BaseTransport | None = None,
+) -> DiagnosisOut:
     """Execute the deterministic diagnosis pipeline (Section 6.1)."""
     item = bundle.items.get(body.item_id)
     if item is None:
@@ -138,6 +155,60 @@ def run_diagnosis(bundle: ContentBundle, body: DiagnosisIn) -> DiagnosisOut:
         cues=bundle.compiled_cues.get(item.id, []),
     )
     accepted_spans: list[AcceptedSpan] = list(scan_result.accepted)
+    negated_ids: set[str] = set(scan_result.negated_misconceptions)
+    verifier_ungrounded: set[str] = set()
+    verifier_not_found: set[str] = set()
+    mode: Literal["rules_only", "rules_plus_verifier"] = "rules_only"
+
+    # Step 9: Optional Gemini verifier (M9)
+    accepted_m_ids = {s.misconception_id for s in accepted_spans}
+    remaining_candidates = [
+        cid for cid in candidates if cid not in accepted_m_ids and cid not in negated_ids
+    ]
+    if settings is not None and settings.llm_enabled and remaining_candidates:
+        if is_verifier_gate_open(settings, bundle, explanation_raw, privacy_doc_path):
+            active_breaker = breaker or CircuitBreaker()
+            candidate_pairs = [
+                (cid, bundle.misconceptions[cid].statement) for cid in remaining_candidates
+            ]
+            verifier_resp = call_gemini_verifier(
+                settings=settings,
+                breaker=active_breaker,
+                system_prompt=bundle.verifier_prompt,
+                redacted_text=redacted_text,
+                candidates=candidate_pairs,
+                transport=verifier_transport,
+            )
+            if verifier_resp is None:
+                notices.append("llm_unavailable")
+            else:
+                mode = "rules_plus_verifier"
+                by_id = {r.id: r for r in verifier_resp.results}
+                for cid in remaining_candidates:
+                    res = by_id.get(cid)
+                    if res is None or not res.present or not res.evidence:
+                        verifier_not_found.add(cid)
+                        continue
+                    grounded = ground_verifier_span(redacted_text, res.evidence)
+                    if grounded is None:
+                        verifier_ungrounded.add(cid)
+                        continue
+                    start, end, matched_text = grounded
+                    clause = find_clause_for_offset(clauses, start)
+                    if clause is not None and is_negated_in_clause(clause, start, end):
+                        negated_ids.add(cid)
+                        continue
+                    accepted_spans.append(
+                        AcceptedSpan(
+                            start=start,
+                            end=end,
+                            misconception_id=cid,
+                            quote=matched_text,
+                            source="verifier",
+                        )
+                    )
+        else:
+            notices.append("llm_skipped")
 
     # Step 10-12: Aggregate
     findings, pattern_checks, not_confirmed, highlights = aggregate_evidence(
@@ -145,9 +216,9 @@ def run_diagnosis(bundle: ContentBundle, body: DiagnosisIn) -> DiagnosisOut:
         candidates=candidates,
         selected_maps_to=selected_option.maps_to,
         accepted_spans=accepted_spans,
-        negated_ids=scan_result.negated_misconceptions,
-        verifier_ungrounded=set(),
-        verifier_not_found=set(),
+        negated_ids=negated_ids,
+        verifier_ungrounded=verifier_ungrounded,
+        verifier_not_found=verifier_not_found,
     )
 
     if is_correct and findings:
@@ -169,5 +240,5 @@ def run_diagnosis(bundle: ContentBundle, body: DiagnosisIn) -> DiagnosisOut:
         not_confirmed=not_confirmed,
         notices=notices,
         safety_message=None,
-        mode="rules_only",
+        mode=mode,
     )
