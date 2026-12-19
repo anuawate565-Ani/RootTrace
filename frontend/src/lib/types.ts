@@ -12,11 +12,17 @@ export interface ItemOption {
   visual?: VisualSpec | null;
 }
 
+export interface ReasoningOption {
+  id: string;
+  label: string;
+}
+
 export interface Item {
   id: string;
   stem: string;
   visual?: VisualSpec | null;
   options: ItemOption[];
+  reasoning_options: ReasoningOption[];
   status: string;
 }
 

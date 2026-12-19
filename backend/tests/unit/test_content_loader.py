@@ -137,6 +137,12 @@ def _break_sentence_word_limit(content_dir: Path, _reviews: Path) -> None:
     (content_dir / "misconceptions.json").write_text(json.dumps(data), encoding="utf-8")
 
 
+def _break_non_misconception_reasoning_mapping(content_dir: Path, _reviews: Path) -> None:
+    data = json.loads((content_dir / "items.json").read_text(encoding="utf-8"))
+    data["items"][0]["reasoning_options"][0]["maps_to"] = "M01"
+    (content_dir / "items.json").write_text(json.dumps(data), encoding="utf-8")
+
+
 @pytest.mark.parametrize(
     ("mutator", "expected_error"),
     [
@@ -152,6 +158,7 @@ def _break_sentence_word_limit(content_dir: Path, _reviews: Path) -> None:
         (_break_over_length_hint, "hint exceeds 200 characters"),
         (_break_cue_boundary_word, "clause boundary word"),
         (_break_sentence_word_limit, "reading-level sentence word limits"),
+        (_break_non_misconception_reasoning_mapping, "cannot map to a misconception"),
     ],
 )
 def test_broken_content_fixtures_fail_with_specific_message(

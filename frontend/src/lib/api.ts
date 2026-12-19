@@ -63,6 +63,7 @@ export function submitDiagnosis(payload: {
   item_id: string;
   option_id: string;
   explanation: string | null;
+  reasoning_option_id?: string | null;
 }): Promise<DiagnosisResponse> {
   return requestJson<DiagnosisResponse>("/api/v1/diagnoses", {
     method: "POST",

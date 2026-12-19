@@ -12,6 +12,9 @@ const ITEMS_FIXTURE = [
       { id: "A", label: "1/8", visual: null },
       { id: "B", label: "1/4", visual: null },
     ],
+    reasoning_options: [
+      { id: "D01_R1", label: "1/4 has fewer equal parts." },
+    ],
     status: "draft",
   },
   {
@@ -22,6 +25,7 @@ const ITEMS_FIXTURE = [
       { id: "A", label: "3/8", visual: null },
       { id: "B", label: "2/5", visual: null },
     ],
+    reasoning_options: [],
     status: "draft",
   },
 ];
@@ -156,8 +160,9 @@ describe("StepStrip progression on QuestionDetailPage", () => {
     await waitFor(() => expect(screen.getByText("Pattern check")).toBeInTheDocument());
     expect(activeStepNumber()).toBe("2");
 
-    // Step 3: Submit with finding (no_reviewed_path) — ExercisePanel mounts, still Step 3
+    // Step 3: Switch to Type explanation and submit with finding (no_reviewed_path) — ExercisePanel mounts, still Step 3
     diagnosisMode = "finding_no_path";
+    fireEvent.click(screen.getByRole("button", { name: "Type explanation" }));
     fireEvent.change(screen.getByLabelText(/Explain your thinking/i), {
       target: { value: "1/8 is greater because 8 is greater than 4." },
     });

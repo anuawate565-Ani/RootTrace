@@ -4,7 +4,7 @@ from fastapi import APIRouter, Request
 
 from backend.app.content.loader import ContentBundle
 from backend.app.schemas.common import VisualOut
-from backend.app.schemas.items import ItemOptionOut, ItemOut
+from backend.app.schemas.items import ItemOptionOut, ItemOut, ItemReasoningOptionOut
 
 router = APIRouter(tags=["items"])
 
@@ -24,12 +24,16 @@ async def list_items(request: Request) -> list[ItemOut]:
             )
             for opt in item.options
         ]
+        reasoning_options = [
+            ItemReasoningOptionOut(id=ro.id, label=ro.label) for ro in item.reasoning_options
+        ]
         result.append(
             ItemOut(
                 id=item.id,
                 stem=item.stem,
                 visual=item_visual,
                 options=options,
+                reasoning_options=reasoning_options,
                 status=item.status,
             )
         )

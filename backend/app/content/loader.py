@@ -224,6 +224,27 @@ def load_content(content_dir: Path, reviews_dir: Path | None = None) -> ContentB
                         f"different item"
                     )
         candidates = {o.maps_to for o in item.options if o.maps_to is not None}
+        ro_ids = [ro.id for ro in item.reasoning_options]
+        if len(set(ro_ids)) != len(ro_ids):
+            raise ValueError(f"Item {item.id} has duplicate reasoning_option IDs")
+        for ro in item.reasoning_options:
+            _check_student_copy(f"Item {item.id} reasoning_option {ro.id}", ro.label)
+            if ro.maps_to is not None:
+                if ro.kind != "misconception":
+                    raise ValueError(
+                        f"Item {item.id} reasoning_option {ro.id} with kind={ro.kind!r} "
+                        "cannot map to a misconception"
+                    )
+                if ro.maps_to not in misconceptions_map:
+                    raise ValueError(
+                        f"Item {item.id} reasoning_option {ro.id} unknown maps_to {ro.maps_to!r}"
+                    )
+                if misconceptions_map[ro.maps_to].item_id != item.id:
+                    raise ValueError(
+                        f"Item {item.id} reasoning_option {ro.id} maps_to {ro.maps_to} "
+                        "belongs to different item"
+                    )
+                candidates.add(ro.maps_to)
         if len(candidates) > 4:
             raise ValueError(f"Item {item.id} has more than 4 candidate misconceptions")
         item_correct_option[item.id] = resolve_correct_option_id(item.check, item.options)

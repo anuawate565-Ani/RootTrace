@@ -104,6 +104,15 @@ class ItemOption(BaseModel):
     maps_to: str | None = None
 
 
+class ReasoningOptionSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    label: str
+    kind: Literal["correct", "misconception", "alternative", "unsure"]
+    maps_to: str | None = None
+
+
 class Item(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -113,6 +122,7 @@ class Item(BaseModel):
     visual: VisualSpec | None = None
     check: str
     options: list[ItemOption]
+    reasoning_options: list[ReasoningOptionSpec] = Field(default_factory=list)
     status: DraftStatus
     reviewer: str | None = None
     reviewed_on: date | None = None

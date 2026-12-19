@@ -47,6 +47,21 @@ def run_diagnosis(
             f"Unknown option_id {body.option_id!r} for item {body.item_id!r}",
         )
 
+    selected_reasoning = None
+    if body.reasoning_option_id is not None:
+        selected_reasoning = next(
+            (ro for ro in item.reasoning_options if ro.id == body.reasoning_option_id),
+            None,
+        )
+        if selected_reasoning is None:
+            raise ApiError(
+                422,
+                "validation_failed",
+                f"Unknown reasoning_option_id {body.reasoning_option_id!r} "
+                f"for item {body.item_id!r}",
+            )
+    selected_reasoning_maps_to = selected_reasoning.maps_to if selected_reasoning else None
+
     explanation_raw = body.explanation.strip() if body.explanation is not None else ""
     if len(explanation_raw) > 500:
         raise ApiError(
@@ -59,7 +74,10 @@ def run_diagnosis(
     is_correct = selected_option.id == correct_option_id
     correctness = CorrectnessOut(is_correct=is_correct, correct_option_id=correct_option_id)
 
-    candidates = sorted({o.maps_to for o in item.options if o.maps_to is not None})
+    candidates = sorted(
+        {o.maps_to for o in item.options if o.maps_to is not None}
+        | {ro.maps_to for ro in item.reasoning_options if ro.maps_to is not None}
+    )
     notices: list[str] = []
 
     if not explanation_raw:
@@ -71,6 +89,7 @@ def run_diagnosis(
             negated_ids=set(),
             verifier_ungrounded=set(),
             verifier_not_found=set(),
+            selected_reasoning_maps_to=selected_reasoning_maps_to,
         )
         if not is_correct and not findings:
             notices.append("more_reasoning_needed")
@@ -120,6 +139,7 @@ def run_diagnosis(
             negated_ids=set(),
             verifier_ungrounded=set(),
             verifier_not_found=set(),
+            selected_reasoning_maps_to=selected_reasoning_maps_to,
         )
         notices.append("not_analysed_language")
         if not is_correct and not findings:
@@ -219,6 +239,7 @@ def run_diagnosis(
         negated_ids=negated_ids,
         verifier_ungrounded=verifier_ungrounded,
         verifier_not_found=verifier_not_found,
+        selected_reasoning_maps_to=selected_reasoning_maps_to,
     )
 
     if is_correct and findings:

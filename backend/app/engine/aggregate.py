@@ -16,6 +16,9 @@ from backend.app.schemas.diagnosis import (
 )
 
 PATTERN_CHECK_MESSAGE = "Your answer matches a common idea. Explain your thinking to check it."
+REASONING_PATTERN_CHECK_MESSAGE = (
+    "Your reasoning choice matches a common idea. Write your own explanation to check it."
+)
 
 
 def aggregate_evidence(
@@ -26,6 +29,7 @@ def aggregate_evidence(
     negated_ids: set[str],
     verifier_ungrounded: set[str],
     verifier_not_found: set[str],
+    selected_reasoning_maps_to: str | None = None,
 ) -> tuple[list[FindingOut], list[PatternCheckOut], list[NotConfirmedOut], list[HighlightOut]]:
     """Aggregate rule/verifier spans and choice evidence into findings and pattern checks."""
     spans_by_m: dict[str, list[AcceptedSpan]] = defaultdict(list)
@@ -42,6 +46,7 @@ def aggregate_evidence(
         m_spans = sorted(spans_by_m.get(mid, []), key=lambda s: (s.start, -(s.end - s.start)))
         has_text = len(m_spans) > 0
         has_choice = selected_maps_to == mid
+        has_reasoning_choice = selected_reasoning_maps_to == mid
 
         if has_text:
             earliest = m_spans[0]
@@ -87,6 +92,14 @@ def aggregate_evidence(
                         misconception_id=mid,
                         name=m.name,
                         message=PATTERN_CHECK_MESSAGE,
+                    )
+                )
+            elif has_reasoning_choice and not accepted_spans and mid not in negated_ids:
+                pattern_checks.append(
+                    PatternCheckOut(
+                        misconception_id=mid,
+                        name=m.name,
+                        message=REASONING_PATTERN_CHECK_MESSAGE,
                     )
                 )
             if mid in negated_ids:

@@ -11,6 +11,7 @@ class DiagnosisIn(BaseModel):
     item_id: str
     option_id: str
     explanation: str | None = None
+    reasoning_option_id: str | None = None
 
 
 class CorrectnessOut(BaseModel):

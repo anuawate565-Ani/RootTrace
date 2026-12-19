@@ -18,7 +18,7 @@ export const NOT_CONFIRMED_REASONS: Record<string, string> = {
 
 export const EXPLANATION_STATUS_LABELS: Record<string, string> = {
   not_provided: "Not provided",
-  analysed: "Analysed",
+  analysed: "Provided",
   not_analysed_language: "Not analysed (language)",
   safety_stop: "Safety stop",
 };

@@ -10,10 +10,20 @@ import { StatusBadge } from "./StatusBadge";
 interface ResultPanelProps {
   result: DiagnosisResponse;
   options: ItemOption[];
+  submittedMode?: "choose" | "type";
+  submittedReasoningSelected?: boolean;
+  onSwitchToTypeMode?: () => void;
   onExerciseAttempt?: () => void;
 }
 
-export function ResultPanel({ result, options, onExerciseAttempt }: ResultPanelProps) {
+export function ResultPanel({
+  result,
+  options,
+  submittedMode = "type",
+  submittedReasoningSelected = false,
+  onSwitchToTypeMode,
+  onExerciseAttempt,
+}: ResultPanelProps) {
   if (result.explanation.status === "safety_stop" && result.safety_message) {
     return (
       <section
@@ -72,12 +82,32 @@ export function ResultPanel({ result, options, onExerciseAttempt }: ResultPanelP
       ) : null}
 
       {/* 2. Explanation status */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-700/80 bg-slate-950/70 px-4 py-2.5 text-sm">
-        <span className="font-semibold text-slate-200">Explanation status</span>
-        <StatusBadge tone={result.explanation.status === "analysed" ? "violet" : "slate"}>
-          {EXPLANATION_STATUS_LABELS[result.explanation.status] ?? result.explanation.status}
-        </StatusBadge>
-      </div>
+      {(() => {
+        const isReasoningSelected =
+          result.explanation.status === "not_provided" &&
+          submittedMode === "choose" &&
+          submittedReasoningSelected;
+        const statusLabel = isReasoningSelected
+          ? "Reasoning option selected"
+          : (EXPLANATION_STATUS_LABELS[result.explanation.status] ?? result.explanation.status);
+        const badgeTone =
+          result.explanation.status === "analysed" || isReasoningSelected ? "violet" : "slate";
+
+        return (
+          <div className="rounded-xl border border-slate-700/80 bg-slate-950/70 px-4 py-3 text-sm space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-semibold text-slate-200">Explanation status</span>
+              <StatusBadge tone={badgeTone}>{statusLabel}</StatusBadge>
+            </div>
+            {isReasoningSelected ? (
+              <p className="text-xs text-slate-300 leading-relaxed">
+                Your selected option records how you described your thinking. To check your
+                reasoning using evidence, write an explanation in your own words.
+              </p>
+            ) : null}
+          </div>
+        );
+      })()}
 
       {/* 8. Privacy and limitation notices */}
       <NoticeList notices={result.notices} />
@@ -85,7 +115,13 @@ export function ResultPanel({ result, options, onExerciseAttempt }: ResultPanelP
       {/* 3. Evidence-supported findings (with 5. trace and 6. exercise) */}
       {result.findings.length > 0 ? (
         <div className="space-y-4">
-          <h2 className="text-lg font-bold text-white">What your explanation showed</h2>
+          <div className="space-y-1">
+            <h2 className="text-lg font-bold text-white">We found a possible misconception</h2>
+            <p className="text-sm text-slate-300">
+              Your explanation contains a clue that may be connected to this concept. Let&apos;s
+              explore the prerequisite idea.
+            </p>
+          </div>
           {result.findings.map((finding) => (
             <FindingCard
               key={finding.misconception_id}
@@ -99,7 +135,40 @@ export function ResultPanel({ result, options, onExerciseAttempt }: ResultPanelP
       ) : null}
 
       {/* 4. Tentative pattern checks (visually distinct) */}
-      <PatternCheckList checks={result.pattern_checks} />
+      <PatternCheckList
+        checks={result.pattern_checks}
+        isSelectionMode={submittedMode === "choose"}
+        onSwitchToTypeMode={onSwitchToTypeMode}
+      />
+
+      {/* Selection mode with neither findings nor pattern checks */}
+      {submittedMode === "choose" &&
+      result.findings.length === 0 &&
+      result.pattern_checks.length === 0 ? (
+        <section
+          aria-label="More reasoning prompt"
+          className="rounded-xl border border-indigo-400/40 bg-indigo-950/35 p-4 space-y-2.5 text-sm text-slate-100"
+        >
+          <h3 className="text-base font-semibold text-white">
+            We need a little more reasoning
+          </h3>
+          <p className="text-slate-200 leading-relaxed">
+            Your selected option does not provide enough evidence to identify a possible
+            misconception. Try explaining your thinking in your own words.
+          </p>
+          {onSwitchToTypeMode ? (
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={onSwitchToTypeMode}
+                className="rt-btn-primary min-h-11 rounded-xl px-4 py-2 text-sm font-semibold"
+              >
+                Write in your own words
+              </button>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
 
       {/* 7. How RootTrace decided */}
       {result.not_confirmed.length > 0 ? (

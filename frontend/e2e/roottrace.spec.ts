@@ -9,6 +9,7 @@ test("E1 positive (Case A): highlight, strength label, no-path, exercise hint an
   await page.getByRole("button", { name: "Check my answer" }).click();
 
   await expect(page.getByText("Not quite.")).toBeVisible();
+  await expect(page.getByText("Provided", { exact: true })).toBeVisible();
   await expect(page.getByText("Seen in your answer and your explanation")).toBeVisible();
   await expect(page.locator("mark", { hasText: "8 is greater than 4" })).toBeVisible();
   await expect(page.getByText("No reviewed prerequisite path is available yet.")).toBeVisible();
@@ -29,14 +30,15 @@ test("E2 negation (Case B): correct answer, no finding, negated in How RootTrace
   page,
 }) => {
   await page.goto("/questions/D01");
-  await page.getByLabel("1/4").check();
+  await page.getByLabel("1/4", { exact: true }).check();
+  await page.getByRole("button", { name: "Type explanation" }).click();
   await page
     .getByLabel(/Explain your thinking/i)
     .fill("A bigger bottom number does not make a fraction bigger.");
   await page.getByRole("button", { name: "Check my answer" }).click();
 
   await expect(page.getByText("Your answer is correct.")).toBeVisible();
-  await expect(page.getByText("What your explanation showed")).toHaveCount(0);
+  await expect(page.getByText("We found a possible misconception")).toHaveCount(0);
   await expect(page.getByText("How RootTrace decided")).toBeVisible();
   await expect(page.getByText(/negated this idea/i)).toBeVisible();
 });
@@ -45,12 +47,13 @@ test("E3 choice-only (Case C): pattern check, more reasoning notice, no finding,
   page,
 }) => {
   await page.goto("/questions/D01");
-  await page.getByLabel("1/8").check();
+  await page.getByLabel("1/8", { exact: true }).check();
   await page.getByRole("button", { name: "Check my answer" }).click();
 
+  await expect(page.getByText("Not provided", { exact: true })).toBeVisible();
   await expect(page.getByText("Pattern check")).toBeVisible();
   await expect(page.getByText(/Add a short sentence explaining your answer/)).toBeVisible();
-  await expect(page.getByText("What your explanation showed")).toHaveCount(0);
+  await expect(page.getByText("We found a possible misconception")).toHaveCount(0);
   await expect(page.getByText(/Practice:/)).toHaveCount(0);
 });
 
@@ -80,14 +83,15 @@ test("E4 safety stop: safety message shown and no result fields appear", async (
   });
 
   await page.goto("/questions/D01");
-  await page.getByLabel("1/8").check();
+  await page.getByLabel("1/8", { exact: true }).check();
+  await page.getByRole("button", { name: "Type explanation" }).click();
   await page.getByLabel(/Explain your thinking/i).fill("fixture_unsafe_term");
   await page.getByRole("button", { name: "Check my answer" }).click();
 
   await expect(page.getByText("Please talk to a trusted adult")).toBeVisible();
   await expect(page.getByText(/trusted adult right now/)).toBeVisible();
   await expect(page.getByText("Correct option:")).toHaveCount(0);
-  await expect(page.getByText("What your explanation showed")).toHaveCount(0);
+  await expect(page.getByText("We found a possible misconception")).toHaveCount(0);
 });
 
 test("E5 approved path: path steps appear in order", async ({ page }) => {
@@ -150,11 +154,14 @@ test("E5 approved path: path steps appear in order", async ({ page }) => {
 
 test("E6 keyboard-only: Case A completed without a mouse", async ({ page }) => {
   await page.goto("/questions/D01");
-  const radioA = page.getByLabel("1/8");
+  const radioA = page.getByLabel("1/8", { exact: true });
   await radioA.focus();
   await page.keyboard.press("Space");
   await expect(radioA).toBeChecked();
 
+  const typeBtn = page.getByRole("button", { name: "Type explanation" });
+  await typeBtn.focus();
+  await page.keyboard.press("Enter");
   await page.keyboard.press("Tab");
   await page.keyboard.type("1/8 is greater because 8 is greater than 4.");
   await page.keyboard.press("Tab");
@@ -207,9 +214,66 @@ test("E8 all six questions D01-D06 and mobile viewport overflow check", async ({
   await page.setViewportSize({ width: 1440, height: 900 });
   for (const c of cases) {
     await page.goto(`/questions/${c.id}`);
-    await page.getByLabel(c.opt).check();
+    await page.getByLabel(c.opt, { exact: true }).check();
+    await page.getByRole("button", { name: "Type explanation" }).click();
     await page.getByLabel(/Explain your thinking/i).fill(c.expl);
     await page.getByRole("button", { name: "Check my answer" }).click();
     await expect(page.locator("mark", { hasText: c.quote })).toBeVisible();
   }
+});
+
+test("E9 dual-mode explanation: all D01-D06 reasoning options, choice-only stays at Step 2", async ({
+  page,
+}) => {
+  const checks = [
+    { id: "D01", unsure: /I'm not sure how to compare these fractions/ },
+    { id: "D02", unsure: /I'm not sure how to compare fractions with different bottom numbers/ },
+    { id: "D03", unsure: /I'm not sure how to read this fraction in words/ },
+    { id: "D04", unsure: /I'm not sure how to add fractions with different bottom numbers/ },
+    { id: "D05", unsure: /I'm not sure which picture shows/ },
+    { id: "D06", unsure: /I'm not sure how to check if two fractions are equal/ },
+  ];
+  for (const item of checks) {
+    await page.goto(`/questions/${item.id}`);
+    await expect(page.getByText(item.unsure)).toBeVisible();
+  }
+
+  // On D01: selecting misconception reasoning choice alone produces pattern check (Step 2), never Step 3 or finding
+  await page.goto("/questions/D01");
+  await page.getByLabel("1/8", { exact: true }).check();
+  await page.getByLabel(/bigger bottom number, and 8 is greater than 4/).check();
+  await page.getByRole("button", { name: "Check my answer" }).click();
+  await expect(page.getByText("Reasoning option selected", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Your selected option records how you described your thinking/)).toBeVisible();
+  await expect(page.getByText("Your answer suggests a possible pattern")).toBeVisible();
+  await expect(page.getByText("Not confirmed yet")).toBeVisible();
+  await expect(page.getByText("We found a possible misconception")).toHaveCount(0);
+  await expect(
+    page.locator('nav[aria-label="Diagnosis progress"] li[aria-current="step"] span').first()
+  ).toHaveText("2");
+
+  // Correct answer (1/4) + misconception reasoning choice produces tentative pattern check (Step 2), never finding or Step 3
+  await page.getByLabel("1/4", { exact: true }).check();
+  await page.getByLabel(/bigger bottom number, and 8 is greater than 4/).check();
+  await page.getByRole("button", { name: "Check my answer" }).click();
+  await expect(page.getByText("Your answer is correct.")).toBeVisible();
+  await expect(page.getByText("Your answer suggests a possible pattern")).toBeVisible();
+  await expect(page.getByText("We found a possible misconception")).toHaveCount(0);
+  await expect(
+    page.locator('nav[aria-label="Diagnosis progress"] li[aria-current="step"] span').first()
+  ).toHaveText("2");
+
+  // Correct reasoning + correct option produces "We need a little more reasoning" and zero findings
+  await page.getByLabel("1/4", { exact: true }).check();
+  await page.getByLabel(/has fewer equal parts/).check();
+  await page.getByRole("button", { name: "Check my answer" }).click();
+  await expect(page.getByText("Your answer is correct.")).toBeVisible();
+  await expect(page.getByText("We need a little more reasoning")).toBeVisible();
+  await expect(page.getByText("Pattern check")).toHaveCount(0);
+  await expect(page.getByText("We found a possible misconception")).toHaveCount(0);
+
+  // Clicking "Write in your own words" switches to Type mode, preserves answer, does not prefill text
+  await page.getByRole("button", { name: "Write in your own words" }).click();
+  await expect(page.getByLabel(/Explain your thinking/i)).toHaveValue("");
+  await expect(page.getByLabel("1/4", { exact: true })).toBeChecked();
 });
