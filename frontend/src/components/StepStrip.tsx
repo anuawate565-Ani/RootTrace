@@ -15,6 +15,7 @@ export function StepStrip({ activeStep }: { activeStep: 1 | 2 | 3 | 4 }) {
           return (
             <li
               key={step.num}
+              aria-current={isActive ? "step" : undefined}
               className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 transition-colors ${
                 isActive
                   ? "border-violet-400/70 bg-violet-950/50 text-white"

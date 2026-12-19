@@ -9,7 +9,12 @@ import { FractionVisual } from "./FractionVisual";
 import { LightbulbIcon } from "./Icons";
 import { StatusBadge } from "./StatusBadge";
 
-export function ExercisePanel({ exerciseId }: { exerciseId: string }) {
+interface ExercisePanelProps {
+  exerciseId: string;
+  onExerciseAttempt?: () => void;
+}
+
+export function ExercisePanel({ exerciseId, onExerciseAttempt }: ExercisePanelProps) {
   const [exercise, setExercise] = useState<ExerciseView | null>(null);
   const [selectedId, setSelectedId] = useState("");
   const [attemptCount, setAttemptCount] = useState(0);
@@ -53,6 +58,7 @@ export function ExercisePanel({ exerciseId }: { exerciseId: string }) {
       });
       setAttemptCount(nextAttempt);
       setResult(res);
+      onExerciseAttempt?.();
     } catch (err: unknown) {
       setError(mapErrorMessage(err));
     } finally {

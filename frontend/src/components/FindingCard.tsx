@@ -10,9 +10,15 @@ interface FindingCardProps {
   finding: Finding;
   explanationText: string | null;
   highlights: HighlightSpan[];
+  onExerciseAttempt?: () => void;
 }
 
-export function FindingCard({ finding, explanationText, highlights }: FindingCardProps) {
+export function FindingCard({
+  finding,
+  explanationText,
+  highlights,
+  onExerciseAttempt,
+}: FindingCardProps) {
   const matchingSpans = highlights.filter((h) => h.misconception_id === finding.misconception_id);
   const segments = explanationText !== null ? highlight(explanationText, matchingSpans) : [];
 
@@ -66,7 +72,7 @@ export function FindingCard({ finding, explanationText, highlights }: FindingCar
 
       <TraceCard trace={finding.trace} />
 
-      <ExercisePanel exerciseId={finding.exercise_id} />
+      <ExercisePanel exerciseId={finding.exercise_id} onExerciseAttempt={onExerciseAttempt} />
     </article>
   );
 }

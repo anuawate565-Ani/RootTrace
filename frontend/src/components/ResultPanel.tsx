@@ -10,9 +10,10 @@ import { StatusBadge } from "./StatusBadge";
 interface ResultPanelProps {
   result: DiagnosisResponse;
   options: ItemOption[];
+  onExerciseAttempt?: () => void;
 }
 
-export function ResultPanel({ result, options }: ResultPanelProps) {
+export function ResultPanel({ result, options, onExerciseAttempt }: ResultPanelProps) {
   if (result.explanation.status === "safety_stop" && result.safety_message) {
     return (
       <section
@@ -91,6 +92,7 @@ export function ResultPanel({ result, options }: ResultPanelProps) {
               finding={finding}
               explanationText={result.explanation.text}
               highlights={result.explanation.highlights}
+              onExerciseAttempt={onExerciseAttempt}
             />
           ))}
         </div>

@@ -23,6 +23,7 @@ export function QuestionDetailPage() {
   const [selectedOptionId, setSelectedOptionId] = useState("");
   const [explanation, setExplanation] = useState("");
   const [result, setResult] = useState<DiagnosisResponse | null>(null);
+  const [hasPractised, setHasPractised] = useState(false);
 
   const [loadingPage, setLoadingPage] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -34,6 +35,7 @@ export function QuestionDetailPage() {
     setSelectedOptionId("");
     setExplanation("");
     setResult(null);
+    setHasPractised(false);
     setError(null);
     setSelectedDemoIdx(0);
     setLoadingPage(true);
@@ -70,6 +72,7 @@ export function QuestionDetailPage() {
     setSelectedOptionId("");
     setExplanation("");
     setResult(null);
+    setHasPractised(false);
     setError(null);
   }
 
@@ -78,6 +81,7 @@ export function QuestionDetailPage() {
     if (!item || !selectedOptionId || submitting) return;
     setSubmitting(true);
     setError(null);
+    setHasPractised(false);
     try {
       const response = await submitDiagnosis({
         item_id: item.id,
@@ -112,9 +116,11 @@ export function QuestionDetailPage() {
 
   const activeStep: 1 | 2 | 3 | 4 = !result
     ? 1
-    : result.findings.length > 0
-      ? 4
-      : 2;
+    : result.findings.length === 0
+      ? 2
+      : hasPractised
+        ? 4
+        : 3;
 
   return (
     <div className="space-y-6">
@@ -192,7 +198,11 @@ export function QuestionDetailPage() {
           <ErrorBanner message={error} />
 
           {result ? (
-            <ResultPanel result={result} options={item.options} />
+            <ResultPanel
+              result={result}
+              options={item.options}
+              onExerciseAttempt={() => setHasPractised(true)}
+            />
           ) : (
             <div className="rt-card rounded-2xl p-6 space-y-3 text-slate-200">
               <h2 className="text-lg font-semibold text-white">Results appear here</h2>
