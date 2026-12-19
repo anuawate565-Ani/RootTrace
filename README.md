@@ -7,3 +7,4 @@ RootTrace checks a fraction answer, identifies patterns in written reasoning and
 - Stateless single-origin service (FastAPI + React/TypeScript/Vite)
 - Accuracy has not been measured
 - Optional Gemini verifier is off by default (`LLM_ENABLED=false`)
+
