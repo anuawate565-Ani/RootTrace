@@ -10,7 +10,9 @@ describe("App shell routing", () => {
       </MemoryRouter>
     );
     expect(screen.getByText("Demo data (synthetic)")).toBeInTheDocument();
-    expect(screen.getByText("Find the idea behind the answer.")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Find the idea behind the answer." })
+    ).toBeInTheDocument();
   });
 
   it("renders 404 page for unknown routes", () => {

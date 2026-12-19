@@ -1,4 +1,5 @@
 import type { ItemOption } from "../lib/types";
+import { FractionText } from "./FractionText";
 import { FractionVisual } from "./FractionVisual";
 
 interface OptionGroupProps {
@@ -20,17 +21,17 @@ export function OptionGroup({
 }: OptionGroupProps) {
   return (
     <fieldset className="space-y-3" disabled={disabled}>
-      <legend className="text-base font-semibold text-slate-900">{legend}</legend>
-      <div className="space-y-2">
+      <legend className="text-sm font-semibold text-slate-200">{legend}</legend>
+      <div className="space-y-2.5">
         {options.map((opt) => {
           const checked = selectedId === opt.id;
           return (
             <label
               key={opt.id}
-              className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border-2 p-3 transition-colors ${
+              className={`flex min-h-12 cursor-pointer items-center gap-3.5 rounded-xl border px-4 py-3 transition-colors ${
                 checked
-                  ? "border-blue-700 bg-blue-50"
-                  : "border-slate-300 bg-white hover:border-slate-500"
+                  ? "border-violet-400 bg-violet-950/50 text-white shadow-sm"
+                  : "border-slate-700/80 bg-slate-900/75 text-slate-100 hover:border-violet-400/60 hover:bg-slate-900"
               }`}
             >
               <input
@@ -39,10 +40,12 @@ export function OptionGroup({
                 value={opt.id}
                 checked={checked}
                 onChange={() => onChange(opt.id)}
-                className="h-5 w-5 accent-blue-700"
+                className="h-5 w-5 shrink-0 accent-violet-400"
               />
               <div className="flex flex-1 flex-col gap-2">
-                <span className="font-medium text-slate-900">{opt.label}</span>
+                <span className="font-medium text-white">
+                  <FractionText text={opt.label} />
+                </span>
                 {opt.visual ? <FractionVisual visual={opt.visual} /> : null}
               </div>
             </label>

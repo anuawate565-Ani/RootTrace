@@ -183,3 +183,33 @@ test("E7 accessibility: axe-core scan reports zero serious or critical violation
   );
   expect(resultSerious).toEqual([]);
 });
+
+test("E8 all six questions D01-D06 and mobile viewport overflow check", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/questions");
+  for (const qid of ["D01", "D02", "D03", "D04", "D05", "D06"]) {
+    await expect(page.getByText(`Question ${qid}`)).toBeVisible();
+  }
+  const hasOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth
+  );
+  expect(hasOverflow).toBe(false);
+
+  const cases = [
+    { id: "D01", opt: "1/8", expl: "8 is greater than 4", quote: "8 is greater than 4" },
+    { id: "D02", opt: "3/8", expl: "3/8 has a bigger top number", quote: "bigger top number" },
+    { id: "D03", opt: "three and five", expl: "It means two separate numbers", quote: "two separate numbers" },
+    { id: "D04", opt: "2/5", expl: "I just add the tops and bottoms", quote: "add the tops" },
+    { id: "D05", opt: "Bar B", expl: "The parts can have different sizes", quote: "different sizes" },
+    { id: "D06", opt: "3/4", expl: "Add 1 to both top and bottom", quote: "Add 1 to both" },
+  ];
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const c of cases) {
+    await page.goto(`/questions/${c.id}`);
+    await page.getByLabel(c.opt).check();
+    await page.getByLabel(/Explain your thinking/i).fill(c.expl);
+    await page.getByRole("button", { name: "Check my answer" }).click();
+    await expect(page.locator("mark", { hasText: c.quote })).toBeVisible();
+  }
+});

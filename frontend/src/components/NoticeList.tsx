@@ -1,4 +1,5 @@
 import { NOTICE_MESSAGES } from "../lib/copy";
+import { InfoIcon } from "./Icons";
 
 export function NoticeList({ notices }: { notices: string[] }) {
   if (notices.length === 0) return null;
@@ -7,9 +8,10 @@ export function NoticeList({ notices }: { notices: string[] }) {
       {notices.map((code) => (
         <li
           key={code}
-          className="rounded border border-sky-300 bg-sky-50 px-3 py-2 text-sm text-sky-950"
+          className="flex items-start gap-2.5 rounded-xl border border-sky-400/40 bg-sky-950/60 px-3.5 py-2.5 text-sm text-sky-100"
         >
-          {NOTICE_MESSAGES[code] ?? code}
+          <InfoIcon className="h-4 w-4 shrink-0 mt-0.5 text-sky-300" />
+          <span>{NOTICE_MESSAGES[code] ?? code}</span>
         </li>
       ))}
     </ul>

@@ -1,7 +1,9 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { ExplanationBox } from "../src/components/ExplanationBox";
+import { FractionText } from "../src/components/FractionText";
 import { FractionVisual, formatVisualLabel } from "../src/components/FractionVisual";
+import { StepStrip } from "../src/components/StepStrip";
 import { TraceCard } from "../src/components/TraceCard";
 import { ApiClientError, mapErrorMessage } from "../src/lib/api";
 import {
@@ -96,5 +98,19 @@ describe("Frontend components and copy rules", () => {
     expect(
       screen.getByText("No reviewed prerequisite path is available yet.")
     ).toBeInTheDocument();
+  });
+
+  it("preserves accessible plain text inside FractionText and renders StepStrip", () => {
+    render(
+      <div>
+        <span data-testid="stem">
+          <FractionText text="Which is greater, 3/8 or 2/5?" />
+        </span>
+        <StepStrip activeStep={2} />
+      </div>
+    );
+    expect(screen.getByTestId("stem").textContent).toContain("3/8");
+    expect(screen.getByTestId("stem").textContent).toContain("2/5");
+    expect(screen.getByText("Understand")).toBeInTheDocument();
   });
 });

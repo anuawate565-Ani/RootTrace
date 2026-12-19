@@ -17,9 +17,9 @@
 - **Backend Live Tests**: `.\.venv\Scripts\pytest -c backend/pyproject.toml backend/tests/live -m live -q` → exit `0` (`1 skipped` — `GEMINI_API_KEY` not set)
 - **Frontend Lint**: `npm --prefix frontend run lint` → exit `0`
 - **Frontend Typecheck**: `npm --prefix frontend run typecheck` → exit `0`
-- **Frontend Unit Tests**: `npm --prefix frontend run test` → exit `0` (`3 passed (3)`, `8 passed (8)`)
+- **Frontend Unit Tests**: `npm --prefix frontend run test` → exit `0` (`3 passed (3)`, `9 passed (9)`)
 - **Frontend Build**: `npm --prefix frontend run build` → exit `0`
-- **Playwright E2E + Axe**: `Set-Location frontend; npx playwright test` → `7 passed` (`E1`–`E7`, 0 serious/critical axe violations)
+- **Playwright E2E + Axe**: `npx playwright test --config=playwright.config.ts` → `8 passed` (`E1`–`E8` including `D01`–`D06` end-to-end, mobile overflow check, and 0 serious/critical axe violations)
 - **Claims Check**: `.\.venv\Scripts\python scripts/check_claims.py` → exit `0` (`Claims check passed.`)
 - **Status Script**: `.\.venv\Scripts\python scripts/status.py` → exit `0` (`accuracy: not measured`)
 

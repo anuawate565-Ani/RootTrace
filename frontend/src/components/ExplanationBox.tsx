@@ -10,10 +10,10 @@ export function ExplanationBox({ value, onChange, disabled = false }: Explanatio
   const maxLen = 500;
   return (
     <div className="space-y-2">
-      <label htmlFor="explanation-input" className="block text-base font-semibold text-slate-900">
+      <label htmlFor="explanation-input" className="block text-sm font-semibold text-slate-200">
         Explain your thinking (optional, English)
       </label>
-      <p id="explanation-warning" className="text-sm text-slate-700">
+      <p id="explanation-warning" className="text-xs text-slate-300">
         {EXPLANATION_WARNING_TEXT}
       </p>
       <textarea
@@ -25,9 +25,9 @@ export function ExplanationBox({ value, onChange, disabled = false }: Explanatio
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="Write a short sentence about why you chose your answer..."
-        className="w-full rounded-lg border-2 border-slate-300 bg-white p-3 text-slate-900 placeholder:text-slate-500 focus:border-blue-700"
+        className="w-full rounded-xl border border-slate-700 bg-slate-950/90 p-3.5 text-slate-50 placeholder:text-slate-400 focus:border-violet-400"
       />
-      <div id="explanation-counter" className="text-right text-sm text-slate-600">
+      <div id="explanation-counter" className="text-right text-xs text-slate-300">
         {value.length} / {maxLen} characters
       </div>
     </div>

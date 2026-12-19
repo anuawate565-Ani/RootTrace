@@ -19,7 +19,7 @@ export function FractionVisual({ visual }: { visual: VisualSpec }) {
     <div
       role="img"
       aria-label={formatVisualLabel(visual)}
-      className="flex h-10 w-full max-w-xs overflow-hidden rounded border-2 border-slate-800 bg-white"
+      className="flex h-11 w-full max-w-xs overflow-hidden rounded-lg border-2 border-slate-300 bg-slate-950"
     >
       {parts.map((part) => (
         <div
@@ -27,11 +27,11 @@ export function FractionVisual({ visual }: { visual: VisualSpec }) {
           style={{
             width: `${part.widthPct}%`,
             backgroundImage: part.isShaded
-              ? "repeating-linear-gradient(45deg, #1d4ed8, #1d4ed8 6px, #1e40af 6px, #1e40af 12px)"
+              ? "repeating-linear-gradient(45deg, #7c3aed, #7c3aed 6px, #4f46e5 6px, #4f46e5 12px)"
               : undefined,
           }}
-          className={`h-full border-r border-slate-800 last:border-r-0 ${
-            part.isShaded ? "bg-blue-700" : "bg-white"
+          className={`h-full border-r border-slate-300 last:border-r-0 ${
+            part.isShaded ? "bg-violet-700" : "bg-slate-900"
           }`}
         />
       ))}
