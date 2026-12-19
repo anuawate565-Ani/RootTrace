@@ -5,7 +5,7 @@ import re
 from backend.app.engine.clauses import Clause
 
 _NEGATION_RE = re.compile(
-    r"\b(?:not|no|never|nor|none|nothing|wrong|incorrect|false|untrue|mistake|myth|[a-z]+n['’‘]t)\b",
+    r"\b(?:not|no|never|nor|none|nothing|cannot|wrong|incorrect|false|untrue|mistake|myth|[a-z]+n['’‘]t)\b",
     re.IGNORECASE,
 )
 

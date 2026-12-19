@@ -203,6 +203,59 @@ def test_masked_negation_for_m05(tmp_path: Path) -> None:
     assert r2.json()["not_confirmed"] == [{"misconception_id": "M05", "reason": "negated"}]
 
 
+def test_negation_cannot_and_contractions_d01_and_d05(tmp_path: Path) -> None:
+    client = _make_client(tmp_path)
+
+    negated_cases = [
+        ("D01", "B", "M01", "A bigger bottom number cannot make a fraction bigger."),
+        ("D01", "A", "M01", "A bigger bottom number can't make a fraction bigger."),
+        ("D01", "B", "M01", "A bigger bottom number can\u2019t make a fraction bigger."),
+        ("D01", "B", "M01", "A bigger bottom number does not make a fraction bigger."),
+        ("D05", "A", "M05", "Pieces cannot have different sizes to show 1/3."),
+        ("D05", "B", "M05", "Pieces can't have different sizes to show 1/3."),
+        ("D05", "A", "M05", "Pieces can\u2019t have different sizes to show 1/3."),
+        ("D05", "A", "M05", "Pieces does not work with different sizes to show 1/3."),
+    ]
+    for item_id, option_id, expected_misc, explanation in negated_cases:
+        resp = client.post(
+            "/api/v1/diagnoses",
+            json={
+                "item_id": item_id,
+                "option_id": option_id,
+                "explanation": explanation,
+            },
+        )
+        assert resp.status_code == 200
+        body = resp.json()
+        assert body["findings"] == [], f"Unexpected finding for {explanation!r}"
+        assert body["not_confirmed"] == [{"misconception_id": expected_misc, "reason": "negated"}]
+
+    # Positive misconception statements still produce expected grounded findings
+    for item_id, option_id, expected_misc, explanation, expected_quote in [
+        ("D01", "A", "M01", "1/8 is greater because 8 is greater than 4.", "8 is greater than 4"),
+        (
+            "D05",
+            "B",
+            "M05",
+            "Bar B shows 1/3 because pieces can have different sizes.",
+            "different sizes",
+        ),
+    ]:
+        pos_resp = client.post(
+            "/api/v1/diagnoses",
+            json={
+                "item_id": item_id,
+                "option_id": option_id,
+                "explanation": explanation,
+            },
+        )
+        assert pos_resp.status_code == 200
+        pos_body = pos_resp.json()
+        assert len(pos_body["findings"]) == 1
+        assert pos_body["findings"][0]["misconception_id"] == expected_misc
+        assert pos_body["findings"][0]["quote"] == expected_quote
+
+
 def test_safety_stop_returns_no_analysis_and_no_log_leak(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

@@ -84,3 +84,24 @@ def test_clause_offsets_and_masked_negation() -> None:
         is_negated_in_clause(plain_clauses[0], p_pos, p_pos + len("don't need to be the same"))
         is False
     )
+
+
+def test_negation_terms_cannot_contractions_and_word_boundaries() -> None:
+    cue = "different sizes"
+    for phrase in (
+        "Pieces cannot have different sizes to show 1/3.",
+        "Pieces can't have different sizes to show 1/3.",
+        "Pieces can\u2019t have different sizes to show 1/3.",
+        "Pieces does not allow different sizes to show 1/3.",
+    ):
+        clauses = split_clauses(phrase)
+        pos = phrase.index(cue)
+        clause = find_clause_for_offset(clauses, pos)
+        assert clause is not None
+        assert is_negated_in_clause(clause, pos, pos + len(cue)) is True, phrase
+
+    # Word boundary check: "cannon" must not match "cannot"
+    non_neg = "The cannon shows different sizes."
+    non_clauses = split_clauses(non_neg)
+    n_pos = non_neg.index(cue)
+    assert is_negated_in_clause(non_clauses[0], n_pos, n_pos + len(cue)) is False
