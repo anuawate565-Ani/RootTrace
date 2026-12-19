@@ -9,6 +9,7 @@ from fastapi import FastAPI, Request, Response
 
 from backend.app.api.demo import router as demo_router
 from backend.app.api.diagnoses import router as diagnoses_router
+from backend.app.api.exercises import router as exercises_router
 from backend.app.api.health import router as health_router
 from backend.app.api.items import router as items_router
 from backend.app.config import Settings
@@ -93,6 +94,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(items_router, prefix="/api/v1")
     app.include_router(demo_router, prefix="/api/v1")
     app.include_router(diagnoses_router, prefix="/api/v1")
+    app.include_router(exercises_router, prefix="/api/v1")
 
     @app.api_route(
         "/api/{rest:path}",
