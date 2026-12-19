@@ -13,7 +13,7 @@
 - **Backend Lint**: `.\.venv\Scripts\ruff check backend` → exit `0` (`All checks passed!`)
 - **Backend Format**: `.\.venv\Scripts\ruff format --check backend` → exit `0`
 - **Backend Typecheck**: `.\.venv\Scripts\mypy --config-file backend/pyproject.toml backend/app` → exit `0` (`Success: no issues found in 39 source files`)
-- **Backend Tests (non-live)**: `.\.venv\Scripts\pytest -c backend/pyproject.toml backend/tests -m "not live" -q` → exit `0` (`70 passed` after M10)
+- **Backend Tests (non-live)**: `.\.venv\Scripts\pytest -c backend/pyproject.toml backend/tests -m "not live" -q` → exit `0` (`72 passed` after post-M10 audit fixes)
 - **Backend Live Tests**: `.\.venv\Scripts\pytest -c backend/pyproject.toml backend/tests/live -m live -q` → exit `0` (`1 skipped` — `GEMINI_API_KEY` not set)
 - **Frontend Lint**: `npm --prefix frontend run lint` → exit `0`
 - **Frontend Typecheck**: `npm --prefix frontend run typecheck` → exit `0`

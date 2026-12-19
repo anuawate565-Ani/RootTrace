@@ -253,3 +253,22 @@ def test_error_envelopes_422_413_429(tmp_path: Path) -> None:
     r429 = client.post("/api/v1/diagnoses", json={"item_id": "D01", "option_id": "B"})
     assert r429.status_code == 429
     assert r429.json()["error"]["code"] == "rate_limited"
+
+
+def test_d02_prefers_longest_overlapping_quote_at_earliest_start(tmp_path: Path) -> None:
+    client = _make_client(tmp_path)
+    resp = client.post(
+        "/api/v1/diagnoses",
+        json={
+            "item_id": "D02",
+            "option_id": "A",
+            "explanation": "3/8 has a bigger top number because 3 is greater than 2.",
+        },
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["correctness"] == {"is_correct": False, "correct_option_id": "B"}
+    assert len(data["findings"]) == 1
+    assert data["findings"][0]["misconception_id"] == "M02"
+    assert data["findings"][0]["quote"] == "bigger top number"
+    assert data["findings"][0]["exercise_id"] == "E02"

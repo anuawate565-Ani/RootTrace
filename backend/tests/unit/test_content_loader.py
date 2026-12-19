@@ -128,6 +128,15 @@ def _break_cue_boundary_word(content_dir: Path, _reviews: Path) -> None:
     (content_dir / "misconceptions.json").write_text(json.dumps(data), encoding="utf-8")
 
 
+def _break_sentence_word_limit(content_dir: Path, _reviews: Path) -> None:
+    data = json.loads((content_dir / "misconceptions.json").read_text(encoding="utf-8"))
+    data["misconceptions"][0]["student_message"] = (
+        "Your explanation suggests one two three four five six seven eight nine ten "
+        "eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen."
+    )
+    (content_dir / "misconceptions.json").write_text(json.dumps(data), encoding="utf-8")
+
+
 @pytest.mark.parametrize(
     ("mutator", "expected_error"),
     [
@@ -142,6 +151,7 @@ def _break_cue_boundary_word(content_dir: Path, _reviews: Path) -> None:
         (_break_missing_placeholder_on_item, "fraction placeholder"),
         (_break_over_length_hint, "hint exceeds 200 characters"),
         (_break_cue_boundary_word, "clause boundary word"),
+        (_break_sentence_word_limit, "reading-level sentence word limits"),
     ],
 )
 def test_broken_content_fixtures_fail_with_specific_message(

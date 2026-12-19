@@ -85,7 +85,7 @@
       ],
       "check": "text 3 out of 5 equal parts",
       "hint": "The bottom number tells how many equal parts make the whole. The top number counts how many parts we take.",
-      "explanation": "In 3/5, the whole is split into 5 equal parts, and 3 of those parts are counted.",
+      "explanation": "In 3/5, the whole has 5 equal parts. We count 3 of those parts.",
       "status": "draft",
       "reviewer": null,
       "reviewed_on": null
@@ -150,7 +150,7 @@
       ],
       "check": "equals 1/4",
       "hint": "Count the total number of equal parts in the bar for the bottom number.",
-      "explanation": "The bar has 4 equal parts and 1 part is shaded, so 1/4 of the bar is shaded.",
+      "explanation": "The bar has 4 equal parts and 1 part is shaded. That shows 1/4 of the bar.",
       "status": "draft",
       "reviewer": null,
       "reviewed_on": null

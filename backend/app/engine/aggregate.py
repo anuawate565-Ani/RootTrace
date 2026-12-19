@@ -39,7 +39,7 @@ def aggregate_evidence(
 
     for mid in sorted(candidates):
         m = bundle.misconceptions[mid]
-        m_spans = sorted(spans_by_m.get(mid, []), key=lambda s: (s.start, s.end))
+        m_spans = sorted(spans_by_m.get(mid, []), key=lambda s: (s.start, -(s.end - s.start)))
         has_text = len(m_spans) > 0
         has_choice = selected_maps_to == mid
 

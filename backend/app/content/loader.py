@@ -105,6 +105,16 @@ def _check_student_copy(label: str, text: str) -> None:
     for phrase in _FORBIDDEN_STUDENT_PHRASES:
         if re.search(rf"\b{re.escape(phrase)}\b", lowered):
             raise ValueError(f"{label} contains forbidden student-facing phrase {phrase!r}")
+    sentences = [s.strip() for s in re.split(r"[.!?]+", text) if s.strip()]
+    if sentences:
+        counts = [len(re.findall(r"\b[\w'’‘/-]+\b", s)) for s in sentences]
+        avg_words = sum(counts) / len(counts)
+        max_words = max(counts)
+        if avg_words > 15.0 or max_words > 20:
+            raise ValueError(
+                f"{label} exceeds reading-level sentence word limits "
+                f"(avg={avg_words:.1f} <= 15, max={max_words} <= 20)"
+            )
 
 
 def _expand_cue_pattern(
@@ -139,6 +149,7 @@ def _expand_cue_pattern(
 def _normalize_cue_pattern(pattern: str) -> str:
     # Allow apostrophes to match ', ’, or ‘ and dashes to match -, –, or —
     pattern = re.sub(r"['’‘]", "['’‘]", pattern)
+    pattern = re.sub(r"(?<!\[)[-–—](?!\])", "[-–—]", pattern)
     return pattern
 
 
@@ -166,6 +177,7 @@ def load_content(content_dir: Path, reviews_dir: Path | None = None) -> ContentB
         (content_dir / "safety" / "terms.json").read_text(encoding="utf-8")
     )
     safety_message = (content_dir / "safety" / "message.md").read_text(encoding="utf-8").strip()
+    _check_student_copy("Safety message", safety_message)
     verifier_prompt = (
         (content_dir / "prompts" / "verifier_v1.txt").read_text(encoding="utf-8").strip()
     )
