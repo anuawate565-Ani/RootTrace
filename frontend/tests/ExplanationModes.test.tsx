@@ -196,23 +196,48 @@ describe("Dual-mode explanation messaging and StepStrip rules", () => {
     );
     expect(activeStepNumber()).toBe("2");
 
-    // 7 & 8. "Write in your own words" switches to Type mode, preserves answer, does NOT prefill text
+    // 7 & 8. "Write in your own words" switches to Type mode, preserves answer, clears stale result & reasoning choice, does NOT prefill text
     fireEvent.click(screen.getByRole("button", { name: "Write in your own words" }));
     const textarea = screen.getByLabelText(/Explain your thinking/i) as HTMLTextAreaElement;
     expect(textarea).toBeInTheDocument();
     expect(textarea.value).toBe("");
     expect((screen.getByLabelText("1/4") as HTMLInputElement).checked).toBe(true);
+    expect(screen.queryByText("We need a little more reasoning")).not.toBeInTheDocument();
+    expect(activeStepNumber()).toBe("1");
+
+    // 9. Switching back to Choose mode clears typed text and verifies previous reasoning selection was cleared
+    fireEvent.change(textarea, { target: { value: "temporary typed text" } });
+    fireEvent.click(screen.getByRole("button", { name: "Choose an option" }));
+    expect(
+      (screen.getByLabelText(/has fewer equal parts/) as HTMLInputElement).checked
+    ).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Type explanation" }));
+    expect((screen.getByLabelText(/Explain your thinking/i) as HTMLTextAreaElement).value).toBe("");
 
     // 5. Typed explanation + no finding -> "Provided", Step 2
-    fireEvent.change(textarea, { target: { value: "I just guessed." } });
+    fireEvent.change(screen.getByLabelText(/Explain your thinking/i), {
+      target: { value: "I just guessed." },
+    });
     fireEvent.click(screen.getByRole("button", { name: "Check my answer" }));
     await waitFor(() => expect(submittedBodies).toHaveLength(4));
+    expect(submittedBodies[1]).toEqual({
+      item_id: "D01",
+      option_id: "B",
+      explanation: null,
+      reasoning_option_id: "D01_R2",
+    });
+    expect(submittedBodies[3]).toEqual({
+      item_id: "D01",
+      option_id: "B",
+      explanation: "I just guessed.",
+      reasoning_option_id: null,
+    });
     expect(screen.getByText("Provided")).toBeInTheDocument();
     expect(activeStepNumber()).toBe("2");
 
     // 4. Typed explanation + grounded finding -> "Provided", Step 3 + "We found a possible misconception"
     fireEvent.click(screen.getByLabelText("1/8"));
-    fireEvent.change(textarea, {
+    fireEvent.change(screen.getByLabelText(/Explain your thinking/i), {
       target: { value: "1/8 is greater because 8 is greater than 4." },
     });
     fireEvent.click(screen.getByRole("button", { name: "Check my answer" }));

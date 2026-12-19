@@ -272,8 +272,39 @@ test("E9 dual-mode explanation: all D01-D06 reasoning options, choice-only stays
   await expect(page.getByText("Pattern check")).toHaveCount(0);
   await expect(page.getByText("We found a possible misconception")).toHaveCount(0);
 
-  // Clicking "Write in your own words" switches to Type mode, preserves answer, does not prefill text
+  // Clicking "Write in your own words" switches to Type mode, preserves answer, clears stale results, does not prefill text
   await page.getByRole("button", { name: "Write in your own words" }).click();
   await expect(page.getByLabel(/Explain your thinking/i)).toHaveValue("");
   await expect(page.getByLabel("1/4", { exact: true })).toBeChecked();
+  await expect(page.getByText("We need a little more reasoning")).toHaveCount(0);
+});
+
+test("E10 synthetic examples load independently for all D01-D06 and verify findings", async ({
+  page,
+}) => {
+  const expectedDemos = [
+    { id: "D01", quote: "8 is greater than 4", exTitle: "Practice: Pizza slices" },
+    { id: "D02", quote: "bigger top number", exTitle: "Practice: Same amount as 1/2" },
+    { id: "D03", quote: "two separate numbers", exTitle: "Practice: What 3/5 means" },
+    { id: "D04", quote: "add the tops", exTitle: "Practice: Add with the same bottom number" },
+    { id: "D05", quote: "different sizes", exTitle: "Practice: Equal parts of a bar" },
+    {
+      id: "D06",
+      quote: "Adding 1 to both",
+      exTitle: "Practice: What the bottom number tells us",
+    },
+  ];
+
+  for (const item of expectedDemos) {
+    await page.goto(`/questions/${item.id}`);
+    await page.getByRole("button", { name: "Load a synthetic example" }).click();
+    // Should switch to Type explanation mode without auto-submitting
+    await expect(page.getByLabel(/Explain your thinking/i)).toBeVisible();
+    await expect(page.getByText("We found a possible misconception")).toHaveCount(0);
+
+    await page.getByRole("button", { name: "Check my answer" }).click();
+    await expect(page.getByText("We found a possible misconception")).toBeVisible();
+    await expect(page.locator("mark", { hasText: item.quote })).toBeVisible();
+    await expect(page.getByText(item.exTitle)).toBeVisible();
+  }
 });

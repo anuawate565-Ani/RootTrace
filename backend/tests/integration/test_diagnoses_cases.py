@@ -51,7 +51,9 @@ def test_items_and_demo_cases_hide_answers(tmp_path: Path) -> None:
     demo_resp = client.get("/api/v1/demo-cases")
     assert demo_resp.status_code == 200
     demos = demo_resp.json()
-    assert [d["id"] for d in demos] == ["A", "B", "C"]
+    d01_demos = [d["id"] for d in demos if d["item_id"] == "D01"]
+    assert d01_demos == ["A", "B", "C"]
+    assert {d["item_id"] for d in demos} == {"D01", "D02", "D03", "D04", "D05", "D06"}
 
 
 def test_case_a_positive_diagnosis(tmp_path: Path) -> None:

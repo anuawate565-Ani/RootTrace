@@ -39,6 +39,46 @@
       "option_id": "A",
       "explanation": "आठ बड़ा है",
       "test_only": true
+    },
+    {
+      "id": "D02_A",
+      "label": "Synthetic example: D02 (3/8 with numerator-only comparison)",
+      "item_id": "D02",
+      "option_id": "A",
+      "explanation": "3/8 has a bigger top number because 3 is greater than 2.",
+      "test_only": false
+    },
+    {
+      "id": "D03_A",
+      "label": "Synthetic example: D03 (reading 3/5 as two separate numbers)",
+      "item_id": "D03",
+      "option_id": "B",
+      "explanation": "3/5 means two separate numbers, 3 and 5.",
+      "test_only": false
+    },
+    {
+      "id": "D04_A",
+      "label": "Synthetic example: D04 (adding tops and bottoms)",
+      "item_id": "D04",
+      "option_id": "A",
+      "explanation": "To add 1/2 + 1/3, I add the tops and add the bottoms.",
+      "test_only": false
+    },
+    {
+      "id": "D05_A",
+      "label": "Synthetic example: D05 (unequal parts for 1/3)",
+      "item_id": "D05",
+      "option_id": "B",
+      "explanation": "Bar B shows 1/3 because pieces can have different sizes.",
+      "test_only": false
+    },
+    {
+      "id": "D06_A",
+      "label": "Synthetic example: D06 (adding same amount to top and bottom)",
+      "item_id": "D06",
+      "option_id": "A",
+      "explanation": "Adding 1 to both the top and the bottom keeps the fraction equal.",
+      "test_only": false
     }
   ]
 }

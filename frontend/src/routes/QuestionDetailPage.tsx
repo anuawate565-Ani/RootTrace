@@ -70,6 +70,19 @@ export function QuestionDetailPage() {
     };
   }, [itemId]);
 
+  function switchExplanationMode(nextMode: ExplanationMode) {
+    if (nextMode === explanationMode) return;
+    setExplanationMode(nextMode);
+    if (nextMode === "type") {
+      setSelectedReasoningId("");
+    } else {
+      setExplanation("");
+    }
+    setResult(null);
+    setHasPractised(false);
+    setError(null);
+  }
+
   function handleLoadDemo() {
     if (demoCases.length === 0) return;
     const dc = demoCases[selectedDemoIdx % demoCases.length];
@@ -84,6 +97,7 @@ export function QuestionDetailPage() {
     }
     setResult(null);
     setHasPractised(false);
+    setError(null);
     setSelectedDemoIdx((prev) => (prev + 1) % demoCases.length);
   }
 
@@ -199,7 +213,7 @@ export function QuestionDetailPage() {
                 type="button"
                 aria-pressed={explanationMode === "choose"}
                 disabled={submitting}
-                onClick={() => setExplanationMode("choose")}
+                onClick={() => switchExplanationMode("choose")}
                 className={`min-h-11 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
                   explanationMode === "choose"
                     ? "bg-violet-600/80 text-white shadow-sm"
@@ -212,7 +226,7 @@ export function QuestionDetailPage() {
                 type="button"
                 aria-pressed={explanationMode === "type"}
                 disabled={submitting}
-                onClick={() => setExplanationMode("type")}
+                onClick={() => switchExplanationMode("type")}
                 className={`min-h-11 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
                   explanationMode === "type"
                     ? "bg-violet-600/80 text-white shadow-sm"
@@ -279,7 +293,7 @@ export function QuestionDetailPage() {
               options={item.options}
               submittedMode={lastSubmittedMode}
               submittedReasoningSelected={lastSubmittedReasoningSelected}
-              onSwitchToTypeMode={() => setExplanationMode("type")}
+              onSwitchToTypeMode={() => switchExplanationMode("type")}
               onExerciseAttempt={() => setHasPractised(true)}
             />
           ) : (
