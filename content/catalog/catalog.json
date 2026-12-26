@@ -1,0 +1,1189 @@
+{
+  "topics": [
+    {"slug": "c5-fractions", "title": "Fractions", "grade_level": 5, "description": "Equal parts, unit fractions, and visual fraction meaning.", "visual_model_key": "fractions", "display_order": 1},
+    {"slug": "c5-decimals", "title": "Decimals", "grade_level": 5, "description": "Tenths, hundredths, place value, and decimal comparison.", "visual_model_key": "decimals", "display_order": 2},
+    {"slug": "c5-factors-multiples", "title": "Factors and Multiples", "grade_level": 5, "description": "Factors, multiples, and least common multiples.", "visual_model_key": "ratios", "display_order": 3},
+    {"slug": "c5-basic-geometry", "title": "Basic Geometry", "grade_level": 5, "description": "Angles, polygons, and perimeter of rectangles.", "visual_model_key": "geometry", "display_order": 4},
+    {"slug": "c5-data-handling", "title": "Basic Data Handling", "grade_level": 5, "description": "Reading bar charts and scaled pictographs.", "visual_model_key": "ratios", "display_order": 5},
+
+    {"slug": "c6-fractions", "title": "Fractions", "grade_level": 6, "description": "Comparing unlike fractions, equivalence, and addition.", "visual_model_key": "fractions", "display_order": 6},
+    {"slug": "c6-decimals", "title": "Decimals", "grade_level": 6, "description": "Adding decimals and converting fractions to decimals.", "visual_model_key": "decimals", "display_order": 7},
+    {"slug": "c6-integers", "title": "Integers", "grade_level": 6, "description": "Negative numbers, number-line jumps, and comparison.", "visual_model_key": "integers", "display_order": 8},
+    {"slug": "c6-ratios", "title": "Ratios and Basic Proportions", "grade_level": 6, "description": "Simplifying ratios and proportional scaling.", "visual_model_key": "ratios", "display_order": 9},
+    {"slug": "c6-basic-algebra", "title": "Basic Algebra", "grade_level": 6, "description": "Variables, terms like 3n, and one-step unknowns.", "visual_model_key": "algebra", "display_order": 10},
+    {"slug": "c6-geometry", "title": "Geometry", "grade_level": 6, "description": "Triangle angle sum and basic triangle area.", "visual_model_key": "geometry", "display_order": 11},
+
+    {"slug": "c7-rational-numbers", "title": "Rational Numbers", "grade_level": 7, "description": "Signed fractions on the number line and addition.", "visual_model_key": "integers", "display_order": 12},
+    {"slug": "c7-percentages", "title": "Percentages", "grade_level": 7, "description": "Percent of a quantity and fraction-to-percent links.", "visual_model_key": "ratios", "display_order": 13},
+    {"slug": "c7-ratios-proportions", "title": "Ratios and Proportions", "grade_level": 7, "description": "Sharing in a ratio and unit rates.", "visual_model_key": "ratios", "display_order": 14},
+    {"slug": "c7-algebraic-expressions", "title": "Algebraic Expressions", "grade_level": 7, "description": "Combining like terms and simplifying expressions.", "visual_model_key": "algebra", "display_order": 15},
+    {"slug": "c7-basic-equations", "title": "Basic Equations", "grade_level": 7, "description": "Two-step equations using balance moves.", "visual_model_key": "algebra", "display_order": 16},
+    {"slug": "c7-geometry", "title": "Geometry", "grade_level": 7, "description": "Supplementary and vertically opposite angles.", "visual_model_key": "geometry", "display_order": 17},
+    {"slug": "c7-data-handling", "title": "Data Handling", "grade_level": 7, "description": "Mean and median of small data sets.", "visual_model_key": "ratios", "display_order": 18},
+
+    {"slug": "c8-rational-numbers", "title": "Rational Numbers", "grade_level": 8, "description": "Reciprocals and multiplying signed fractions.", "visual_model_key": "fractions", "display_order": 19},
+    {"slug": "c8-linear-equations", "title": "Linear Equations", "grade_level": 8, "description": "Variables on both sides and distributive solving.", "visual_model_key": "algebra", "display_order": 20},
+    {"slug": "c8-exponents", "title": "Exponents and Powers", "grade_level": 8, "description": "Laws of exponents and zero exponent.", "visual_model_key": "algebra", "display_order": 21},
+    {"slug": "c8-squares-roots", "title": "Squares and Square Roots", "grade_level": 8, "description": "Principal square roots and squaring negatives.", "visual_model_key": "geometry", "display_order": 22},
+    {"slug": "c8-algebraic-expressions", "title": "Algebraic Expressions", "grade_level": 8, "description": "Distributive expansion and binomial square identity.", "visual_model_key": "algebra", "display_order": 23},
+    {"slug": "c8-geometry", "title": "Geometry", "grade_level": 8, "description": "Quadrilateral angles and 3D solid faces.", "visual_model_key": "geometry", "display_order": 24},
+    {"slug": "c8-mensuration", "title": "Mensuration", "grade_level": 8, "description": "Volume of cuboids and surface area of cubes.", "visual_model_key": "geometry", "display_order": 25},
+    {"slug": "c8-data-handling", "title": "Data Handling", "grade_level": 8, "description": "Basic probability and range of a data set.", "visual_model_key": "ratios", "display_order": 26}
+  ],
+  "concepts": [
+    {"code": "D1", "topic_slug": "c5-decimals", "name": "Decimal place value", "grade_level": 5},
+    {"code": "D2", "topic_slug": "c6-decimals", "name": "Adding and converting decimals", "grade_level": 6},
+    {"code": "FM1", "topic_slug": "c5-factors-multiples", "name": "Factors and multiples", "grade_level": 5},
+    {"code": "I1", "topic_slug": "c6-integers", "name": "Integers on a number line", "grade_level": 6},
+    {"code": "I2", "topic_slug": "c6-integers", "name": "Adding and comparing integers", "grade_level": 6},
+    {"code": "R1", "topic_slug": "c6-ratios", "name": "Ratios and equal scaling", "grade_level": 6},
+    {"code": "P1", "topic_slug": "c7-percentages", "name": "Percentages as parts per 100", "grade_level": 7},
+    {"code": "RN1", "topic_slug": "c7-rational-numbers", "name": "Signed fractions and reciprocals", "grade_level": 7},
+    {"code": "A1", "topic_slug": "c6-basic-algebra", "name": "Variables and multiplication notation", "grade_level": 6},
+    {"code": "A2", "topic_slug": "c7-algebraic-expressions", "name": "Combining like terms", "grade_level": 7},
+    {"code": "A3", "topic_slug": "c7-basic-equations", "name": "Balancing linear equations", "grade_level": 7},
+    {"code": "A4", "topic_slug": "c8-algebraic-expressions", "name": "Expanding algebraic products", "grade_level": 8},
+    {"code": "E1", "topic_slug": "c8-exponents", "name": "Laws of exponents", "grade_level": 8},
+    {"code": "SR1", "topic_slug": "c8-squares-roots", "name": "Squares and square roots", "grade_level": 8},
+    {"code": "G1", "topic_slug": "c5-basic-geometry", "name": "Angles and perimeter", "grade_level": 5},
+    {"code": "G2", "topic_slug": "c6-geometry", "name": "Triangles and angle pairs", "grade_level": 6},
+    {"code": "G3", "topic_slug": "c8-mensuration", "name": "3D solids, surface area, and volume", "grade_level": 8},
+    {"code": "DA1", "topic_slug": "c5-data-handling", "name": "Reading scaled charts", "grade_level": 5},
+    {"code": "DA2", "topic_slug": "c7-data-handling", "name": "Mean, median, range, and chance", "grade_level": 7}
+  ],
+  "edges": [
+    {"from": "F4", "to": "D1", "rationale": "draft rationale, not reviewed."},
+    {"from": "D1", "to": "D2", "rationale": "draft rationale, not reviewed."},
+    {"from": "F4", "to": "R1", "rationale": "draft rationale, not reviewed."},
+    {"from": "R1", "to": "P1", "rationale": "draft rationale, not reviewed."},
+    {"from": "I1", "to": "I2", "rationale": "draft rationale, not reviewed."},
+    {"from": "I2", "to": "RN1", "rationale": "draft rationale, not reviewed."},
+    {"from": "I2", "to": "A2", "rationale": "draft rationale, not reviewed."},
+    {"from": "A1", "to": "A2", "rationale": "draft rationale, not reviewed."},
+    {"from": "A2", "to": "A3", "rationale": "draft rationale, not reviewed."},
+    {"from": "A2", "to": "A4", "rationale": "draft rationale, not reviewed."},
+    {"from": "G1", "to": "G2", "rationale": "draft rationale, not reviewed."},
+    {"from": "G2", "to": "G3", "rationale": "draft rationale, not reviewed."},
+    {"from": "DA1", "to": "DA2", "rationale": "draft rationale, not reviewed."}
+  ],
+  "misconceptions": [
+    {
+      "code": "DEC-M01",
+      "topic_slug": "c5-decimals",
+      "observed_concept_code": "D1",
+      "suspected_gap_code": "D1",
+      "name": "Longer decimal is always bigger",
+      "statement": "0.38 is greater than 0.4 because 38 is greater than 4.",
+      "student_message": "Your explanation suggests comparing decimals by counting digits. Let us compare tenths first on a place-value model.",
+      "teacher_note": "Whole-number thinking applied to decimal strings without aligning place values.",
+      "recommended_exercise_code": "EX-DEC-01",
+      "recommended_visual_key": "decimals",
+      "cues": [
+        {"id": "DEC-M01-C1", "pattern": "38 is (greater|bigger|larger) than 4"},
+        {"id": "DEC-M01-C2", "pattern": "more digits"},
+        {"id": "DEC-M01-C3", "pattern": "longer decimal"}
+      ]
+    },
+    {
+      "code": "DEC-M02",
+      "topic_slug": "c6-decimals",
+      "observed_concept_code": "D2",
+      "suspected_gap_code": "D1",
+      "name": "Add digits after the dot as whole numbers",
+      "statement": "To add 0.5 and 0.25, add 5 and 25 to get 0.30.",
+      "student_message": "Your explanation suggests adding decimal digits without lining up place values. Let us revisit tenths and hundredths.",
+      "teacher_note": "Student treats fractional digits as independent whole numbers instead of aligning place value.",
+      "recommended_exercise_code": "EX-DEC-02",
+      "recommended_visual_key": "decimals",
+      "cues": [
+        {"id": "DEC-M02-C1", "pattern": "5 (and|plus|\\+) 25"},
+        {"id": "DEC-M02-C2", "pattern": "add (the )?digits after"},
+        {"id": "DEC-M02-C3", "pattern": "25\\s*\\+\\s*5"}
+      ]
+    },
+    {
+      "code": "FAC-M01",
+      "topic_slug": "c5-factors-multiples",
+      "observed_concept_code": "FM1",
+      "suspected_gap_code": "FM1",
+      "name": "Multiply to assume the LCM",
+      "statement": "The least common multiple of two numbers is always their product.",
+      "student_message": "Your explanation suggests multiplying both numbers directly instead of checking shared multiples first.",
+      "teacher_note": "Conflates a common multiple with the least common multiple when numbers share a factor.",
+      "recommended_exercise_code": "EX-FAC-01",
+      "recommended_visual_key": "ratios",
+      "cues": [
+        {"id": "FAC-M01-C1", "pattern": "multipl(y|ied|ying) (4|four) (and|by|times) (6|six)"},
+        {"id": "FAC-M01-C2", "pattern": "always multiply (both|them)"},
+        {"id": "FAC-M01-C3", "pattern": "4\\s*[x×*]\\s*6"}
+      ]
+    },
+    {
+      "code": "GEO-M01",
+      "topic_slug": "c5-basic-geometry",
+      "observed_concept_code": "G1",
+      "suspected_gap_code": "G1",
+      "name": "Confuse area with perimeter",
+      "statement": "To find perimeter of a rectangle, multiply length and width.",
+      "student_message": "Your explanation suggests multiplying length and width, which finds area rather than the distance around the edge.",
+      "teacher_note": "Perimeter vs area formula confusion.",
+      "recommended_exercise_code": "EX-GEO-01",
+      "recommended_visual_key": "geometry",
+      "cues": [
+        {"id": "GEO-M01-C1", "pattern": "multiply length (and|by|with) width"},
+        {"id": "GEO-M01-C2", "pattern": "length\\s*[x×*]\\s*width"},
+        {"id": "GEO-M01-C3", "pattern": "5\\s*[x×*]\\s*3"}
+      ]
+    },
+    {
+      "code": "DAT-M01",
+      "topic_slug": "c5-data-handling",
+      "observed_concept_code": "DA1",
+      "suspected_gap_code": "DA1",
+      "name": "Ignore pictograph key",
+      "statement": "Count each symbol as 1 even when the key shows a different scale.",
+      "student_message": "Your explanation suggests counting symbols as 1 each without applying the key scale.",
+      "teacher_note": "Student forgets multiplicative scale in pictographs.",
+      "recommended_exercise_code": "EX-DAT-01",
+      "recommended_visual_key": "ratios",
+      "cues": [
+        {"id": "DAT-M01-C1", "pattern": "count(ed)? (the )?3 stars"},
+        {"id": "DAT-M01-C2", "pattern": "each star is 1"},
+        {"id": "DAT-M01-C3", "pattern": "only 3 pictures"}
+      ]
+    },
+    {
+      "code": "INT-M01",
+      "topic_slug": "c6-integers",
+      "observed_concept_code": "I2",
+      "suspected_gap_code": "I1",
+      "name": "Larger magnitude negative is greater",
+      "statement": "-7 is greater than -2 because 7 is greater than 2.",
+      "student_message": "Your explanation suggests comparing only the digits without noticing where negative numbers sit on the number line.",
+      "teacher_note": "Student ignores direction left of zero when ordering negative integers.",
+      "recommended_exercise_code": "EX-INT-01",
+      "recommended_visual_key": "integers",
+      "cues": [
+        {"id": "INT-M01-C1", "pattern": "7 is (greater|bigger|larger) than 2", "scope": ["INT-6-02"]},
+        {"id": "INT-M01-C2", "pattern": "ignor(e|ed|ing) (the )?(minus|negative)( sign)?"},
+        {"id": "INT-M01-C3", "pattern": "bigger number is (always )?greater", "scope": ["INT-6-02"]}
+      ]
+    },
+    {
+      "code": "INT-M02",
+      "topic_slug": "c6-integers",
+      "observed_concept_code": "I2",
+      "suspected_gap_code": "I1",
+      "name": "Add magnitudes and keep negative sign",
+      "statement": "-3 + 5 equals -8 because 3 + 5 is 8.",
+      "student_message": "Your explanation suggests adding 3 and 5 while keeping the minus sign instead of moving right on the number line.",
+      "teacher_note": "Over-generalises same-sign addition rule to opposite-sign integer addition.",
+      "recommended_exercise_code": "EX-INT-02",
+      "recommended_visual_key": "integers",
+      "cues": [
+        {"id": "INT-M02-C1", "pattern": "add(ed|ing)? (3|three) (and|plus) (5|five)", "scope": ["INT-6-01"]},
+        {"id": "INT-M02-C2", "pattern": "(keep|kept|keeping) (the )?(minus|negative)( sign)?"},
+        {"id": "INT-M02-C3", "pattern": "3\\s*\\+\\s*5\\s*=\\s*8", "scope": ["INT-6-01"]}
+      ]
+    },
+    {
+      "code": "RAT-M01",
+      "topic_slug": "c6-ratios",
+      "observed_concept_code": "R1",
+      "suspected_gap_code": "R1",
+      "name": "Use additive change for ratios",
+      "statement": "To scale a ratio up, add the same amount to both terms.",
+      "student_message": "Your explanation suggests adding the same amount instead of multiplying both quantities by the same factor.",
+      "teacher_note": "Additive reasoning applied to proportional scaling.",
+      "recommended_exercise_code": "EX-RAT-01",
+      "recommended_visual_key": "ratios",
+      "cues": [
+        {"id": "RAT-M01-C1", "pattern": "add(ed)? (the same|2|two)"},
+        {"id": "RAT-M01-C2", "pattern": "plus (2|two) to both"},
+        {"id": "RAT-M01-C3", "pattern": "goes? up by 2"}
+      ]
+    },
+    {
+      "code": "PCT-M01",
+      "topic_slug": "c7-percentages",
+      "observed_concept_code": "P1",
+      "suspected_gap_code": "R1",
+      "name": "Treat percent as a direct count",
+      "statement": "25% of 80 means 25 items directly.",
+      "student_message": "Your explanation suggests using 25 as the final amount rather than 25 out of every 100.",
+      "teacher_note": "Student confuses percentage rate with actual part value.",
+      "recommended_exercise_code": "EX-PCT-01",
+      "recommended_visual_key": "ratios",
+      "cues": [
+        {"id": "PCT-M01-C1", "pattern": "same as 25"},
+        {"id": "PCT-M01-C2", "pattern": "percent is (just )?the number"},
+        {"id": "PCT-M01-C3", "pattern": "25% means 25(?!\\s*(?:out of|per|/|÷)\\s*(?:100|hundred)\\b|\\s*hundredths?\\b)"}
+      ]
+    },
+    {
+      "code": "ALG-M01",
+      "topic_slug": "c7-algebraic-expressions",
+      "observed_concept_code": "A2",
+      "suspected_gap_code": "A1",
+      "name": "Add exponents when adding like terms",
+      "statement": "2x + 3x equals 5x^2 because there are two x variables.",
+      "student_message": "Your explanation suggests turning added x terms into x squared. Adding counts how many x tiles we have together.",
+      "teacher_note": "Confuses addition of like terms with multiplication of powers.",
+      "recommended_exercise_code": "EX-ALG-01",
+      "recommended_visual_key": "algebra",
+      "cues": [
+        {"id": "ALG-M01-C1", "pattern": "two x('|s)? make x\\^?2"},
+        {"id": "ALG-M01-C2", "pattern": "add (the )?exponents"},
+        {"id": "ALG-M01-C3", "pattern": "x plus x is x squared"}
+      ]
+    },
+    {
+      "code": "ALG-M02",
+      "topic_slug": "c7-algebraic-expressions",
+      "observed_concept_code": "A2",
+      "suspected_gap_code": "A1",
+      "name": "Combine unlike variable and constant terms",
+      "statement": "4x + 3 - x simplifies to 6x by adding 3 into the x terms.",
+      "student_message": "Your explanation suggests combining the constant 3 with the x terms. Only matching tiles can be combined.",
+      "teacher_note": "Conjoining error combining unlike terms.",
+      "recommended_exercise_code": "EX-ALG-02",
+      "recommended_visual_key": "algebra",
+      "cues": [
+        {"id": "ALG-M02-C1", "pattern": "add (3|three) to (the )?x"},
+        {"id": "ALG-M02-C2", "pattern": "combine all numbers"},
+        {"id": "ALG-M02-C3", "pattern": "4\\s*\\+\\s*3\\s*-\\s*1"}
+      ]
+    },
+    {
+      "code": "EQN-M01",
+      "topic_slug": "c7-basic-equations",
+      "observed_concept_code": "A3",
+      "suspected_gap_code": "A2",
+      "name": "Apply same operation instead of inverse",
+      "statement": "To solve 2x + 3 = 11, add 3 to 11.",
+      "student_message": "Your explanation suggests adding 3 to the right side instead of subtracting 3 from both sides to keep the balance.",
+      "teacher_note": "Student fails to apply inverse operation when isolating variable.",
+      "recommended_exercise_code": "EX-EQN-01",
+      "recommended_visual_key": "algebra",
+      "cues": [
+        {"id": "EQN-M01-C1", "pattern": "add(ed)? 3 to 11"},
+        {"id": "EQN-M01-C2", "pattern": "11\\s*\\+\\s*3"},
+        {"id": "EQN-M01-C3", "pattern": "move (the )?3 and add"}
+      ]
+    },
+    {
+      "code": "EXP-M01",
+      "topic_slug": "c8-exponents",
+      "observed_concept_code": "E1",
+      "suspected_gap_code": "E1",
+      "name": "Multiply exponents when multiplying powers",
+      "statement": "2^3 times 2^2 equals 2^6 by multiplying 3 and 2.",
+      "student_message": "Your explanation suggests multiplying the exponents. Multiplying powers with the same base adds the exponents.",
+      "teacher_note": "Confuses product rule a^m * a^n = a^(m+n) with power-of-power rule.",
+      "recommended_exercise_code": "EX-EXP-01",
+      "recommended_visual_key": "algebra",
+      "cues": [
+        {"id": "EXP-M01-C1", "pattern": "multipl(y|ied|ying) (the )?exponents"},
+        {"id": "EXP-M01-C2", "pattern": "3\\s*[x×*]\\s*2\\s*=\\s*6"},
+        {"id": "EXP-M01-C3", "pattern": "multipl(y|ied) 3 and 2"}
+      ]
+    },
+    {
+      "code": "SQ-M01",
+      "topic_slug": "c8-squares-roots",
+      "observed_concept_code": "SR1",
+      "suspected_gap_code": "SR1",
+      "name": "Halve a number instead of taking square root",
+      "statement": "The square root of 144 is 72 because half of 144 is 72.",
+      "student_message": "Your explanation suggests dividing by 2 instead of finding a number multiplied by itself to give 144.",
+      "teacher_note": "Confuses square root with halving.",
+      "recommended_exercise_code": "EX-SQ-01",
+      "recommended_visual_key": "geometry",
+      "cues": [
+        {"id": "SQ-M01-C1", "pattern": "half of 144"},
+        {"id": "SQ-M01-C2", "pattern": "divid(e|ed|ing) (144 )?by 2"},
+        {"id": "SQ-M01-C3", "pattern": "144\\s*/\\s*2"}
+      ]
+    },
+    {
+      "code": "ALG-M03",
+      "topic_slug": "c8-algebraic-expressions",
+      "observed_concept_code": "A4",
+      "suspected_gap_code": "A2",
+      "name": "Drop middle term when squaring a binomial",
+      "statement": "(x + 3)^2 equals x^2 + 9.",
+      "student_message": "Your explanation suggests squaring each term separately without the middle 6x term from multiplying (x + 3)(x + 3).",
+      "teacher_note": "Freshman's dream binomial squaring error.",
+      "recommended_exercise_code": "EX-ALG-03",
+      "recommended_visual_key": "algebra",
+      "cues": [
+        {"id": "ALG-M03-C1", "pattern": "square each term"},
+        {"id": "ALG-M03-C2", "pattern": "x\\^2\\s*\\+\\s*9"},
+        {"id": "ALG-M03-C3", "pattern": "just square x and 3"}
+      ]
+    },
+    {
+      "code": "MEN-M01",
+      "topic_slug": "c8-mensuration",
+      "observed_concept_code": "G3",
+      "suspected_gap_code": "G1",
+      "name": "Add dimensions instead of multiplying for volume",
+      "statement": "Volume of a cuboid is length plus width plus height.",
+      "student_message": "Your explanation suggests adding the three edges instead of multiplying them to count unit cubes inside.",
+      "teacher_note": "Confuses edge-sum with 3D cubic volume.",
+      "recommended_exercise_code": "EX-MEN-01",
+      "recommended_visual_key": "geometry",
+      "cues": [
+        {"id": "MEN-M01-C1", "pattern": "add (the )?(three|3) sides"},
+        {"id": "MEN-M01-C2", "pattern": "4\\s*\\+\\s*3\\s*\\+\\s*5"},
+        {"id": "MEN-M01-C3", "pattern": "length plus width plus height"}
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "code": "EX-DEC-01", "topic_slug": "c5-decimals", "misconception_code": "DEC-M01",
+      "title": "Compare tenths first",
+      "prompt": "How many hundredths equal 0.4?",
+      "options": [{"id": "A", "label": "40 hundredths", "text": "40 hundredths"}, {"id": "B", "label": "4 hundredths", "text": "4 hundredths"}, {"id": "C", "label": "400 hundredths", "text": "400 hundredths"}],
+      "check_expr": "text 40 hundredths",
+      "hint": "Each tenth can be split into 10 hundredths.",
+      "explanation": "0.4 is 4 tenths. Since each tenth equals 10 hundredths, 0.4 equals 40 hundredths (0.40).",
+      "visual_model_key": "decimals"
+    },
+    {
+      "code": "EX-DEC-02", "topic_slug": "c6-decimals", "misconception_code": "DEC-M02",
+      "title": "Align decimal places",
+      "prompt": "What is 0.50 + 0.25?",
+      "options": [{"id": "A", "label": "0.75", "value": "0.75"}, {"id": "B", "label": "0.30", "value": "0.30"}, {"id": "C", "label": "0.525", "value": "0.525"}],
+      "check_expr": "equals 0.75",
+      "hint": "Write 0.5 as 0.50 so both numbers have hundredths.",
+      "explanation": "50 hundredths plus 25 hundredths gives 75 hundredths, written as 0.75.",
+      "visual_model_key": "decimals"
+    },
+    {
+      "code": "EX-FAC-01", "topic_slug": "c5-factors-multiples", "misconception_code": "FAC-M01",
+      "title": "List multiples first",
+      "prompt": "Which is the smallest positive number in both lists: multiples of 4 (4, 8, 12, 16) and multiples of 6 (6, 12, 18)?",
+      "options": [{"id": "A", "label": "12", "text": "12"}, {"id": "B", "label": "24", "text": "24"}, {"id": "C", "label": "10", "text": "10"}],
+      "check_expr": "text 12",
+      "hint": "Look for the very first matching number in both lists.",
+      "explanation": "Both lists reach 12 before 24, so the least common multiple of 4 and 6 is 12.",
+      "visual_model_key": "ratios"
+    },
+    {
+      "code": "EX-GEO-01", "topic_slug": "c5-basic-geometry", "misconception_code": "GEO-M01",
+      "title": "Walk around the rectangle",
+      "prompt": "A square has sides of 4 cm each. What is its perimeter?",
+      "options": [{"id": "A", "label": "16 cm", "text": "16 cm"}, {"id": "B", "label": "8 cm", "text": "8 cm"}, {"id": "C", "label": "12 cm", "text": "12 cm"}],
+      "check_expr": "text 16 cm",
+      "hint": "Add all four outside sides together.",
+      "explanation": "Perimeter is the total distance around the edge: 4 + 4 + 4 + 4 = 16 cm.",
+      "visual_model_key": "geometry"
+    },
+    {
+      "code": "EX-DAT-01", "topic_slug": "c5-data-handling", "misconception_code": "DAT-M01",
+      "title": "Apply the pictograph key",
+      "prompt": "If 1 circle stands for 5 apples, how many apples do 4 circles show?",
+      "options": [{"id": "A", "label": "20", "text": "20"}, {"id": "B", "label": "4", "text": "4"}, {"id": "C", "label": "9", "text": "9"}],
+      "check_expr": "text 20",
+      "hint": "Multiply the number of circles by the key value.",
+      "explanation": "4 circles times 5 apples per circle equals 20 apples.",
+      "visual_model_key": "ratios"
+    },
+    {
+      "code": "EX-INT-01", "topic_slug": "c6-integers", "misconception_code": "INT-M01",
+      "title": "Right side is greater",
+      "prompt": "On a number line, which number is further to the right: -5 or -1?",
+      "options": [{"id": "A", "label": "-1", "text": "-1"}, {"id": "B", "label": "-5", "text": "-5"}, {"id": "C", "label": "Same spot", "text": "same spot"}],
+      "check_expr": "text -1",
+      "hint": "Numbers closer to 0 on the negative side are further right.",
+      "explanation": "-1 is only 1 step left of 0, while -5 is 5 steps left, so -1 is greater than -5.",
+      "visual_model_key": "integers"
+    },
+    {
+      "code": "EX-INT-02", "topic_slug": "c6-integers", "misconception_code": "INT-M02",
+      "title": "Jump on the number line",
+      "prompt": "Start at -2 and move 4 steps to the right. Where do you land?",
+      "options": [{"id": "A", "label": "2", "text": "2"}, {"id": "B", "label": "-6", "text": "-6"}, {"id": "C", "label": "-2", "text": "-2"}],
+      "check_expr": "text 2",
+      "hint": "Two steps right reach 0, then keep moving two more steps right.",
+      "explanation": "Moving 2 steps reaches 0 and 2 more steps reach +2. So -2 + 4 = 2.",
+      "visual_model_key": "integers"
+    },
+    {
+      "code": "EX-RAT-01", "topic_slug": "c6-ratios", "misconception_code": "RAT-M01",
+      "title": "Scale ratios by multiplying",
+      "prompt": "Which ratio is equal to 2:3?",
+      "options": [{"id": "A", "label": "4:6", "text": "4:6"}, {"id": "B", "label": "3:4", "text": "3:4"}, {"id": "C", "label": "4:5", "text": "4:5"}],
+      "check_expr": "text 4:6",
+      "hint": "Multiply both parts by the same factor.",
+      "explanation": "Multiplying both 2 and 3 by 2 gives the equivalent ratio 4:6.",
+      "visual_model_key": "ratios"
+    },
+    {
+      "code": "EX-PCT-01", "topic_slug": "c7-percentages", "misconception_code": "PCT-M01",
+      "title": "Find 50% of a quantity",
+      "prompt": "50% means half. What is 50% of 60?",
+      "options": [{"id": "A", "label": "30", "text": "30"}, {"id": "B", "label": "50", "text": "50"}, {"id": "C", "label": "10", "text": "10"}],
+      "check_expr": "text 30",
+      "hint": "Take half of 60.",
+      "explanation": "50 out of 100 equals 1/2, and half of 60 is 30.",
+      "visual_model_key": "ratios"
+    },
+    {
+      "code": "EX-ALG-01", "topic_slug": "c7-algebraic-expressions", "misconception_code": "ALG-M01",
+      "title": "Count x tiles",
+      "prompt": "If you have 3 x-tiles and add 4 more x-tiles, how many x-tiles do you have?",
+      "options": [{"id": "A", "label": "7x", "text": "7x"}, {"id": "B", "label": "7x^2", "text": "7x^2"}, {"id": "C", "label": "12x", "text": "12x"}],
+      "check_expr": "text 7x",
+      "hint": "Keep the tile type as x and add the counts.",
+      "explanation": "3 x-tiles plus 4 x-tiles make 7 x-tiles: 7x.",
+      "visual_model_key": "algebra"
+    },
+    {
+      "code": "EX-ALG-02", "topic_slug": "c7-algebraic-expressions", "misconception_code": "ALG-M02",
+      "title": "Keep unlike tiles separate",
+      "prompt": "Simplify 5x + 2 - 2x.",
+      "options": [{"id": "A", "label": "3x + 2", "text": "3x + 2"}, {"id": "B", "label": "5x", "text": "5x"}, {"id": "C", "label": "3x", "text": "3x"}],
+      "check_expr": "text 3x + 2",
+      "hint": "Combine 5x and -2x; leave the constant 2 separate.",
+      "explanation": "5x - 2x = 3x, and the +2 stays separate, giving 3x + 2.",
+      "visual_model_key": "algebra"
+    },
+    {
+      "code": "EX-EQN-01", "topic_slug": "c7-basic-equations", "misconception_code": "EQN-M01",
+      "title": "Keep the scale balanced",
+      "prompt": "If x + 5 = 12, what should you do to both sides to find x?",
+      "options": [{"id": "A", "label": "Subtract 5", "text": "subtract 5"}, {"id": "B", "label": "Add 5", "text": "add 5"}, {"id": "C", "label": "Multiply by 5", "text": "multiply by 5"}],
+      "check_expr": "text subtract 5",
+      "hint": "Use the inverse operation to undo +5.",
+      "explanation": "Subtracting 5 from both sides leaves x on the left and 12 - 5 = 7 on the right.",
+      "visual_model_key": "algebra"
+    },
+    {
+      "code": "EX-EXP-01", "topic_slug": "c8-exponents", "misconception_code": "EXP-M01",
+      "title": "Count repeated factors",
+      "prompt": "Expand 3^2 × 3^1 as a single power of 3.",
+      "options": [{"id": "A", "label": "3^3", "text": "3^3"}, {"id": "B", "label": "3^2", "text": "3^2"}, {"id": "C", "label": "9^3", "text": "9^3"}],
+      "check_expr": "text 3^3",
+      "hint": "3^2 is (3 × 3). Multiply by one more 3.",
+      "explanation": "(3 × 3) × 3 has three factors of 3, which is 3^3 (add the exponents: 2 + 1 = 3).",
+      "visual_model_key": "algebra"
+    },
+    {
+      "code": "EX-SQ-01", "topic_slug": "c8-squares-roots", "misconception_code": "SQ-M01",
+      "title": "Find the equal side of a square",
+      "prompt": "A square has area 36. What is the length of one side?",
+      "options": [{"id": "A", "label": "6", "text": "6"}, {"id": "B", "label": "18", "text": "18"}, {"id": "C", "label": "9", "text": "9"}],
+      "check_expr": "text 6",
+      "hint": "Which positive number multiplied by itself equals 36?",
+      "explanation": "6 × 6 = 36, so the side length (the square root of 36) is 6.",
+      "visual_model_key": "geometry"
+    },
+    {
+      "code": "EX-ALG-03", "topic_slug": "c8-algebraic-expressions", "misconception_code": "ALG-M03",
+      "title": "Area model for (x + 2)^2",
+      "prompt": "Expand (x + 2)^2.",
+      "options": [{"id": "A", "label": "x^2 + 4x + 4", "text": "x^2 + 4x + 4"}, {"id": "B", "label": "x^2 + 4", "text": "x^2 + 4"}, {"id": "C", "label": "x^2 + 2x + 4", "text": "x^2 + 2x + 4"}],
+      "check_expr": "text x^2 + 4x + 4",
+      "hint": "Multiply (x + 2)(x + 2) using all four parts.",
+      "explanation": "x^2 + 2x + 2x + 4 combines to x^2 + 4x + 4.",
+      "visual_model_key": "algebra"
+    },
+    {
+      "code": "EX-MEN-01", "topic_slug": "c8-mensuration", "misconception_code": "MEN-M01",
+      "title": "Count unit cubes",
+      "prompt": "A cuboid is 2 cm long, 3 cm wide, and 4 cm tall. What is its volume?",
+      "options": [{"id": "A", "label": "24 cm³", "text": "24 cm³"}, {"id": "B", "label": "9 cm³", "text": "9 cm³"}, {"id": "C", "label": "12 cm³", "text": "12 cm³"}],
+      "check_expr": "text 24 cm³",
+      "hint": "Multiply length × width × height.",
+      "explanation": "One layer holds 2 × 3 = 6 cubes, and 4 layers hold 6 × 4 = 24 cm³.",
+      "visual_model_key": "geometry"
+    }
+  ],
+  "questions": [
+    {
+      "code": "FRAC-5-01", "topic_slug": "c5-fractions", "concept_code": "F5", "grade_level": 5, "difficulty": "easy",
+      "stem": "Which fraction is larger, 1/3 or 1/6?",
+      "question_type": "mcq", "check_expr": "max",
+      "expected_reasoning": "Splitting one whole into 3 equal pieces gives bigger pieces than splitting it into 6 equal pieces.",
+      "solution_explanation": "1/3 covers 2/6 of the whole, so 1/3 is larger than 1/6.",
+      "hint": "Compare one slice from 3 equal slices with one slice from 6 equal slices.",
+      "visual_model_key": "fractions", "visual_config": {"num1": 1, "den1": 3, "num2": 1, "den2": 6},
+      "options": [
+        {"key": "A", "label": "1/3", "value": "1/3", "is_correct": true},
+        {"key": "B", "label": "1/6", "value": "1/6", "is_correct": false, "misconception_code": "M01"}
+      ]
+    },
+    {
+      "code": "DEC-5-01", "topic_slug": "c5-decimals", "concept_code": "D1", "grade_level": 5, "difficulty": "easy",
+      "stem": "What is the place value of the digit 4 in 0.45?",
+      "question_type": "mcq", "check_expr": "text 4 tenths",
+      "expected_reasoning": "The first digit after the decimal point stands for tenths.",
+      "solution_explanation": "In 0.45, 4 is in the tenths place (0.4) and 5 is in the hundredths place (0.05).",
+      "hint": "Look at the place right after the decimal point.",
+      "visual_model_key": "decimals", "visual_config": {"value": 0.45, "compare": 0.4},
+      "options": [
+        {"key": "A", "label": "4 tenths (0.4)", "text": "4 tenths", "is_correct": true},
+        {"key": "B", "label": "4 hundredths (0.04)", "text": "4 hundredths", "is_correct": false},
+        {"key": "C", "label": "4 ones (4)", "text": "4 ones", "is_correct": false}
+      ]
+    },
+    {
+      "code": "DEC-5-02", "topic_slug": "c5-decimals", "concept_code": "D1", "grade_level": 5, "difficulty": "medium",
+      "stem": "Which decimal is greater, 0.4 or 0.38?",
+      "question_type": "mcq", "check_expr": "equals 0.4",
+      "expected_reasoning": "0.4 equals 0.40, which has 40 hundredths compared to 38 hundredths in 0.38.",
+      "solution_explanation": "Comparing tenths first: 4 tenths is greater than 3 tenths, so 0.4 > 0.38.",
+      "hint": "Rewrite 0.4 with two decimal places as 0.40.",
+      "visual_model_key": "decimals", "visual_config": {"value": 0.4, "compare": 0.38},
+      "options": [
+        {"key": "A", "label": "0.4", "value": "0.4", "is_correct": true},
+        {"key": "B", "label": "0.38", "value": "0.38", "is_correct": false, "misconception_code": "DEC-M01"}
+      ]
+    },
+    {
+      "code": "FAC-5-01", "topic_slug": "c5-factors-multiples", "concept_code": "FM1", "grade_level": 5, "difficulty": "easy",
+      "stem": "Which number is a factor of 12?",
+      "question_type": "mcq", "check_expr": "equals 4",
+      "expected_reasoning": "4 divides 12 evenly with remainder 0 (12 ÷ 4 = 3).",
+      "solution_explanation": "The factors of 12 are 1, 2, 3, 4, 6, and 12.",
+      "hint": "Find the number that divides 12 with no remainder.",
+      "visual_model_key": "ratios",
+      "options": [
+        {"key": "A", "label": "4", "value": "4", "is_correct": true},
+        {"key": "B", "label": "5", "value": "5", "is_correct": false},
+        {"key": "C", "label": "8", "value": "8", "is_correct": false}
+      ]
+    },
+    {
+      "code": "FAC-5-02", "topic_slug": "c5-factors-multiples", "concept_code": "FM1", "grade_level": 5, "difficulty": "medium",
+      "stem": "What is the least common multiple (LCM) of 4 and 6?",
+      "question_type": "mcq", "check_expr": "equals 12",
+      "expected_reasoning": "Multiples of 4 are 4, 8, 12, ... and multiples of 6 are 6, 12, ... so the smallest match is 12.",
+      "solution_explanation": "12 is the smallest positive multiple shared by both 4 and 6.",
+      "hint": "List the first four multiples of 4 and of 6.",
+      "visual_model_key": "ratios",
+      "options": [
+        {"key": "A", "label": "12", "value": "12", "is_correct": true},
+        {"key": "B", "label": "24", "value": "24", "is_correct": false, "misconception_code": "FAC-M01"},
+        {"key": "C", "label": "2", "value": "2", "is_correct": false}
+      ]
+    },
+    {
+      "code": "GEO-5-01", "topic_slug": "c5-basic-geometry", "concept_code": "G1", "grade_level": 5, "difficulty": "easy",
+      "stem": "What type of angle measures exactly 90°?",
+      "question_type": "mcq", "check_expr": "text right angle",
+      "expected_reasoning": "A square corner turns a quarter circle, which is 90°.",
+      "solution_explanation": "Angles less than 90° are acute, exactly 90° are right, and between 90° and 180° are obtuse.",
+      "hint": "Think of the corner of a book or rectangle.",
+      "visual_model_key": "geometry", "visual_config": {"shape": "cuboid"},
+      "options": [
+        {"key": "A", "label": "Right angle", "text": "right angle", "is_correct": true},
+        {"key": "B", "label": "Acute angle", "text": "acute angle", "is_correct": false},
+        {"key": "C", "label": "Obtuse angle", "text": "obtuse angle", "is_correct": false}
+      ]
+    },
+    {
+      "code": "GEO-5-02", "topic_slug": "c5-basic-geometry", "concept_code": "G1", "grade_level": 5, "difficulty": "medium",
+      "stem": "What is the perimeter of a rectangle with length 5 cm and width 3 cm?",
+      "question_type": "mcq", "check_expr": "text 16 cm",
+      "expected_reasoning": "Add all four sides: 5 + 3 + 5 + 3 = 16 cm.",
+      "solution_explanation": "Perimeter = 2 × (length + width) = 2 × (5 + 3) = 16 cm.",
+      "hint": "A rectangle has two sides of 5 cm and two sides of 3 cm.",
+      "visual_model_key": "geometry", "visual_config": {"shape": "cuboid", "length": 5, "width": 3, "height": 1},
+      "options": [
+        {"key": "A", "label": "16 cm", "text": "16 cm", "is_correct": true},
+        {"key": "B", "label": "15 cm", "text": "15 cm", "is_correct": false, "misconception_code": "GEO-M01"},
+        {"key": "C", "label": "8 cm", "text": "8 cm", "is_correct": false}
+      ]
+    },
+    {
+      "code": "DAT-5-01", "topic_slug": "c5-data-handling", "concept_code": "DA1", "grade_level": 5, "difficulty": "easy",
+      "stem": "A bar chart shows Apples: 6, Mangoes: 9, Bananas: 4. Which fruit was chosen most?",
+      "question_type": "mcq", "check_expr": "text mangoes",
+      "expected_reasoning": "9 is the highest count among 6, 9, and 4.",
+      "solution_explanation": "Mangoes have the tallest bar with 9 choices.",
+      "hint": "Compare the three bar heights.",
+      "visual_model_key": "ratios",
+      "options": [
+        {"key": "A", "label": "Mangoes", "text": "mangoes", "is_correct": true},
+        {"key": "B", "label": "Apples", "text": "apples", "is_correct": false},
+        {"key": "C", "label": "Bananas", "text": "bananas", "is_correct": false}
+      ]
+    },
+    {
+      "code": "DAT-5-02", "topic_slug": "c5-data-handling", "concept_code": "DA1", "grade_level": 5, "difficulty": "medium",
+      "stem": "In a pictograph, 1 star represents 2 books. How many books do 3 stars represent?",
+      "question_type": "mcq", "check_expr": "equals 6",
+      "expected_reasoning": "Multiply the 3 stars by the scale of 2 books per star.",
+      "solution_explanation": "3 × 2 = 6 books.",
+      "hint": "Remember to use the key: each star counts as 2 books.",
+      "visual_model_key": "ratios",
+      "options": [
+        {"key": "A", "label": "6", "value": "6", "is_correct": true},
+        {"key": "B", "label": "3", "value": "3", "is_correct": false, "misconception_code": "DAT-M01"},
+        {"key": "C", "label": "5", "value": "5", "is_correct": false}
+      ]
+    },
+    {
+      "code": "DEC-6-01", "topic_slug": "c6-decimals", "concept_code": "D2", "grade_level": 6, "difficulty": "medium",
+      "stem": "What is 0.5 + 0.25?",
+      "question_type": "mcq", "check_expr": "equals 0.75",
+      "expected_reasoning": "Align the decimal points: 0.50 + 0.25 = 0.75.",
+      "solution_explanation": "0.5 equals 0.50, and 0.50 + 0.25 = 0.75.",
+      "hint": "Line up the decimal points by writing 0.5 as 0.50.",
+      "visual_model_key": "decimals", "visual_config": {"value": 0.5, "compare": 0.25},
+      "options": [
+        {"key": "A", "label": "0.75", "value": "0.75", "is_correct": true},
+        {"key": "B", "label": "0.30", "value": "0.30", "is_correct": false, "misconception_code": "DEC-M02"},
+        {"key": "C", "label": "0.70", "value": "0.70", "is_correct": false}
+      ]
+    },
+    {
+      "code": "DEC-6-02", "topic_slug": "c6-decimals", "concept_code": "D2", "grade_level": 6, "difficulty": "easy",
+      "stem": "Write 3/4 as a decimal.",
+      "question_type": "mcq", "check_expr": "equals 0.75",
+      "expected_reasoning": "3/4 = 75/100 = 0.75.",
+      "solution_explanation": "Multiply top and bottom by 25 to get 75/100, which is 0.75.",
+      "hint": "Make the bottom number 100 or divide 3 by 4.",
+      "visual_model_key": "decimals", "visual_config": {"value": 0.75, "compare": 0.5},
+      "options": [
+        {"key": "A", "label": "0.75", "value": "0.75", "is_correct": true},
+        {"key": "B", "label": "3.4", "value": "3.4", "is_correct": false},
+        {"key": "C", "label": "0.34", "value": "0.34", "is_correct": false}
+      ]
+    },
+    {
+      "code": "INT-6-01", "topic_slug": "c6-integers", "concept_code": "I2", "grade_level": 6, "difficulty": "easy",
+      "stem": "What is -3 + 5?",
+      "question_type": "mcq", "check_expr": "equals 2",
+      "expected_reasoning": "Start at -3 and move 5 units right: 3 steps reach 0, and 2 more reach 2.",
+      "solution_explanation": "-3 + 5 = 2 on the integer number line.",
+      "hint": "Start at -3 and hop 5 units right.",
+      "visual_model_key": "integers", "visual_config": {"start": -3, "delta": 5},
+      "options": [
+        {"key": "A", "label": "2", "value": "2", "is_correct": true},
+        {"key": "B", "label": "-8", "value": "-8", "is_correct": false, "misconception_code": "INT-M02"},
+        {"key": "C", "label": "-2", "value": "-2", "is_correct": false}
+      ]
+    },
+    {
+      "code": "INT-6-02", "topic_slug": "c6-integers", "concept_code": "I2", "grade_level": 6, "difficulty": "easy",
+      "stem": "Which integer is greater, -7 or -2?",
+      "question_type": "mcq", "check_expr": "equals -2",
+      "expected_reasoning": "-2 is to the right of -7 on the number line.",
+      "solution_explanation": "Among negative integers, the one closer to 0 is greater, so -2 > -7.",
+      "hint": "Picture both numbers on a horizontal number line.",
+      "visual_model_key": "integers", "visual_config": {"start": -7, "delta": 5},
+      "options": [
+        {"key": "A", "label": "-2", "value": "-2", "is_correct": true},
+        {"key": "B", "label": "-7", "value": "-7", "is_correct": false, "misconception_code": "INT-M01"}
+      ]
+    },
+    {
+      "code": "RAT-6-01", "topic_slug": "c6-ratios", "concept_code": "R1", "grade_level": 6, "difficulty": "easy",
+      "stem": "What is the simplest form of the ratio 4:6?",
+      "question_type": "mcq", "check_expr": "text 2:3",
+      "expected_reasoning": "Divide both terms by their greatest common factor, 2.",
+      "solution_explanation": "4 ÷ 2 = 2 and 6 ÷ 2 = 3, giving 2:3.",
+      "hint": "Divide both parts of the ratio by 2.",
+      "visual_model_key": "ratios", "visual_config": {"a": 4, "b": 6, "percent": 40},
+      "options": [
+        {"key": "A", "label": "2:3", "text": "2:3", "is_correct": true},
+        {"key": "B", "label": "3:5", "text": "3:5", "is_correct": false},
+        {"key": "C", "label": "2:4", "text": "2:4", "is_correct": false}
+      ]
+    },
+    {
+      "code": "RAT-6-02", "topic_slug": "c6-ratios", "concept_code": "R1", "grade_level": 6, "difficulty": "medium",
+      "stem": "1 cup of milk makes 2 glasses of lassi. How many glasses can 3 cups of milk make?",
+      "question_type": "mcq", "check_expr": "equals 6",
+      "expected_reasoning": "Multiply both parts of the ratio 1:2 by 3 to keep the same proportion.",
+      "solution_explanation": "3 × 2 = 6 glasses.",
+      "hint": "You have 3 times as much milk, so multiply the glasses by 3.",
+      "visual_model_key": "ratios", "visual_config": {"a": 3, "b": 6, "percent": 50},
+      "options": [
+        {"key": "A", "label": "6", "value": "6", "is_correct": true},
+        {"key": "B", "label": "4", "value": "4", "is_correct": false, "misconception_code": "RAT-M01"},
+        {"key": "C", "label": "5", "value": "5", "is_correct": false}
+      ]
+    },
+    {
+      "code": "ALG-6-01", "topic_slug": "c6-basic-algebra", "concept_code": "A1", "grade_level": 6, "difficulty": "easy",
+      "stem": "If x + 4 = 9, what is x?",
+      "question_type": "mcq", "check_expr": "equals 5",
+      "expected_reasoning": "Subtract 4 from both sides: x = 9 - 4 = 5.",
+      "solution_explanation": "5 + 4 = 9, so x = 5.",
+      "hint": "Think: which number plus 4 makes 9?",
+      "visual_model_key": "algebra", "visual_config": {"a": 1, "b": 4, "c": 9},
+      "options": [
+        {"key": "A", "label": "5", "value": "5", "is_correct": true},
+        {"key": "B", "label": "13", "value": "13", "is_correct": false},
+        {"key": "C", "label": "4", "value": "4", "is_correct": false}
+      ]
+    },
+    {
+      "code": "ALG-6-02", "topic_slug": "c6-basic-algebra", "concept_code": "A1", "grade_level": 6, "difficulty": "easy",
+      "stem": "What does the algebraic expression 3n mean?",
+      "question_type": "mcq", "check_expr": "text 3 times n",
+      "expected_reasoning": "Writing a number right next to a variable means multiplication.",
+      "solution_explanation": "3n means 3 × n (three equal groups of n).",
+      "hint": "If n = 5, 3n equals 15.",
+      "visual_model_key": "algebra", "visual_config": {"a": 3, "b": 0, "c": 15},
+      "options": [
+        {"key": "A", "label": "3 times n", "text": "3 times n", "is_correct": true},
+        {"key": "B", "label": "3 plus n", "text": "3 plus n", "is_correct": false},
+        {"key": "C", "label": "n divided by 3", "text": "n divided by 3", "is_correct": false}
+      ]
+    },
+    {
+      "code": "GEO-6-01", "topic_slug": "c6-geometry", "concept_code": "G2", "grade_level": 6, "difficulty": "easy",
+      "stem": "What is the sum of the three interior angles of any triangle?",
+      "question_type": "mcq", "check_expr": "text 180°",
+      "expected_reasoning": "The three corners of any triangle combine to form a straight angle.",
+      "solution_explanation": "Interior angles of every flat triangle sum to 180°.",
+      "hint": "Think of a straight line angle.",
+      "visual_model_key": "geometry", "visual_config": {"shape": "prism"},
+      "options": [
+        {"key": "A", "label": "180°", "text": "180°", "is_correct": true},
+        {"key": "B", "label": "360°", "text": "360°", "is_correct": false},
+        {"key": "C", "label": "90°", "text": "90°", "is_correct": false}
+      ]
+    },
+    {
+      "code": "GEO-6-02", "topic_slug": "c6-geometry", "concept_code": "G2", "grade_level": 6, "difficulty": "medium",
+      "stem": "What is the area of a triangle with base 8 cm and height 5 cm?",
+      "question_type": "mcq", "check_expr": "text 20 cm²",
+      "expected_reasoning": "Triangle area is half of base × height: (1/2) × 8 × 5 = 20 cm².",
+      "solution_explanation": "Area = 1/2 × 8 × 5 = 20 cm².",
+      "hint": "A triangle covers half the area of a matching rectangle.",
+      "visual_model_key": "geometry", "visual_config": {"shape": "prism"},
+      "options": [
+        {"key": "A", "label": "20 cm²", "text": "20 cm²", "is_correct": true},
+        {"key": "B", "label": "40 cm²", "text": "40 cm²", "is_correct": false},
+        {"key": "C", "label": "13 cm²", "text": "13 cm²", "is_correct": false}
+      ]
+    },
+    {
+      "code": "RNO-7-01", "topic_slug": "c7-rational-numbers", "concept_code": "RN1", "grade_level": 7, "difficulty": "medium",
+      "stem": "What is -2/3 + 1/3?",
+      "question_type": "mcq", "check_expr": "equals -1/3",
+      "expected_reasoning": "With the same denominator 3, add the numerators: -2 + 1 = -1, giving -1/3.",
+      "solution_explanation": "-2 thirds plus 1 third equals -1 third (-1/3).",
+      "hint": "Move 1/3 to the right from -2/3 on a number line.",
+      "visual_model_key": "integers", "visual_config": {"start": -2, "delta": 1},
+      "options": [
+        {"key": "A", "label": "-1/3", "value": "-1/3", "is_correct": true},
+        {"key": "B", "label": "-1", "value": "-1", "is_correct": false},
+        {"key": "C", "label": "1/3", "value": "1/3", "is_correct": false}
+      ]
+    },
+    {
+      "code": "RNO-7-02", "topic_slug": "c7-rational-numbers", "concept_code": "RN1", "grade_level": 7, "difficulty": "medium",
+      "stem": "Which rational number is greater, -1/2 or -1/4?",
+      "question_type": "mcq", "check_expr": "equals -1/4",
+      "expected_reasoning": "-1/4 is closer to 0 (further right) than -1/2.",
+      "solution_explanation": "Since -0.25 > -0.5, -1/4 is greater than -1/2.",
+      "hint": "Compare -0.5 and -0.25 on a number line.",
+      "visual_model_key": "integers",
+      "options": [
+        {"key": "A", "label": "-1/4", "value": "-1/4", "is_correct": true},
+        {"key": "B", "label": "-1/2", "value": "-1/2", "is_correct": false}
+      ]
+    },
+    {
+      "code": "PCT-7-01", "topic_slug": "c7-percentages", "concept_code": "P1", "grade_level": 7, "difficulty": "easy",
+      "stem": "What is 25% of 80?",
+      "question_type": "mcq", "check_expr": "equals 20",
+      "expected_reasoning": "25% equals 1/4, and 1/4 of 80 is 20.",
+      "solution_explanation": "(25/100) × 80 = 20.",
+      "hint": "25% is one quarter of the whole.",
+      "visual_model_key": "ratios", "visual_config": {"a": 1, "b": 4, "percent": 25},
+      "options": [
+        {"key": "A", "label": "20", "value": "20", "is_correct": true},
+        {"key": "B", "label": "25", "value": "25", "is_correct": false, "misconception_code": "PCT-M01"},
+        {"key": "C", "label": "40", "value": "40", "is_correct": false}
+      ]
+    },
+    {
+      "code": "PCT-7-02", "topic_slug": "c7-percentages", "concept_code": "P1", "grade_level": 7, "difficulty": "medium",
+      "stem": "Convert 3/5 into a percentage.",
+      "question_type": "mcq", "check_expr": "text 60%",
+      "expected_reasoning": "3/5 = 60/100 = 60%.",
+      "solution_explanation": "Multiply numerator and denominator by 20 to obtain 60/100, which is 60%.",
+      "hint": "Find an equivalent fraction out of 100.",
+      "visual_model_key": "ratios", "visual_config": {"a": 3, "b": 5, "percent": 60},
+      "options": [
+        {"key": "A", "label": "60%", "text": "60%", "is_correct": true},
+        {"key": "B", "label": "35%", "text": "35%", "is_correct": false},
+        {"key": "C", "label": "30%", "text": "30%", "is_correct": false}
+      ]
+    },
+    {
+      "code": "RAT-7-01", "topic_slug": "c7-ratios-proportions", "concept_code": "R1", "grade_level": 7, "difficulty": "medium",
+      "stem": "Share 40 marbles in the ratio 3:5.",
+      "question_type": "mcq", "check_expr": "text 15 and 25",
+      "expected_reasoning": "Total parts = 3 + 5 = 8; each part = 40 ÷ 8 = 5; shares are 3×5 = 15 and 5×5 = 25.",
+      "solution_explanation": "The shares are 15 and 25 (sum = 40, ratio 15:25 = 3:5).",
+      "hint": "Add the ratio parts first to find how many equal groups share 40.",
+      "visual_model_key": "ratios", "visual_config": {"a": 3, "b": 5, "percent": 38},
+      "options": [
+        {"key": "A", "label": "15 and 25", "text": "15 and 25", "is_correct": true},
+        {"key": "B", "label": "12 and 28", "text": "12 and 28", "is_correct": false},
+        {"key": "C", "label": "20 and 20", "text": "20 and 20", "is_correct": false}
+      ]
+    },
+    {
+      "code": "RAT-7-02", "topic_slug": "c7-ratios-proportions", "concept_code": "R1", "grade_level": 7, "difficulty": "easy",
+      "stem": "A bus travels 120 km in 2 hours at constant speed. What is its speed?",
+      "question_type": "mcq", "check_expr": "text 60 km/h",
+      "expected_reasoning": "Speed = distance ÷ time = 120 ÷ 2 = 60 km/h.",
+      "solution_explanation": "Dividing 120 km by 2 hours gives 60 km per hour.",
+      "hint": "Divide distance by time.",
+      "visual_model_key": "ratios",
+      "options": [
+        {"key": "A", "label": "60 km/h", "text": "60 km/h", "is_correct": true},
+        {"key": "B", "label": "240 km/h", "text": "240 km/h", "is_correct": false},
+        {"key": "C", "label": "118 km/h", "text": "118 km/h", "is_correct": false}
+      ]
+    },
+    {
+      "code": "ALG-7-01", "topic_slug": "c7-algebraic-expressions", "concept_code": "A2", "grade_level": 7, "difficulty": "easy",
+      "stem": "Simplify: 2x + 3x",
+      "question_type": "mcq", "check_expr": "text 5x",
+      "expected_reasoning": "Combine coefficients of like terms: (2 + 3)x = 5x.",
+      "solution_explanation": "Adding 2 x-tiles and 3 x-tiles gives 5 x-tiles (5x).",
+      "hint": "Add the numbers in front of x; the variable stays x.",
+      "visual_model_key": "algebra",
+      "options": [
+        {"key": "A", "label": "5x", "text": "5x", "is_correct": true},
+        {"key": "B", "label": "5x^2", "text": "5x^2", "is_correct": false, "misconception_code": "ALG-M01"},
+        {"key": "C", "label": "6x", "text": "6x", "is_correct": false}
+      ]
+    },
+    {
+      "code": "ALG-7-02", "topic_slug": "c7-algebraic-expressions", "concept_code": "A2", "grade_level": 7, "difficulty": "medium",
+      "stem": "Simplify: 4x + 3 - x",
+      "question_type": "mcq", "check_expr": "text 3x + 3",
+      "expected_reasoning": "Combine 4x - x = 3x and keep +3 separate.",
+      "solution_explanation": "Like terms combine to 3x, giving 3x + 3.",
+      "hint": "Group x-terms together and keep the constant separate.",
+      "visual_model_key": "algebra",
+      "options": [
+        {"key": "A", "label": "3x + 3", "text": "3x + 3", "is_correct": true},
+        {"key": "B", "label": "6x", "text": "6x", "is_correct": false, "misconception_code": "ALG-M02"},
+        {"key": "C", "label": "4x + 2", "text": "4x + 2", "is_correct": false}
+      ]
+    },
+    {
+      "code": "EQN-7-01", "topic_slug": "c7-basic-equations", "concept_code": "A3", "grade_level": 7, "difficulty": "medium",
+      "stem": "Solve for x: 2x + 3 = 11",
+      "question_type": "mcq", "check_expr": "equals 4",
+      "expected_reasoning": "Subtract 3 from both sides (2x = 8), then divide both sides by 2 (x = 4).",
+      "solution_explanation": "2(4) + 3 = 11, so x = 4.",
+      "hint": "Undo +3 first by subtracting 3 from both sides.",
+      "visual_model_key": "algebra", "visual_config": {"a": 2, "b": 3, "c": 11},
+      "options": [
+        {"key": "A", "label": "4", "value": "4", "is_correct": true},
+        {"key": "B", "label": "7", "value": "7", "is_correct": false, "misconception_code": "EQN-M01"},
+        {"key": "C", "label": "14", "value": "14", "is_correct": false}
+      ]
+    },
+    {
+      "code": "EQN-7-02", "topic_slug": "c7-basic-equations", "concept_code": "A3", "grade_level": 7, "difficulty": "medium",
+      "stem": "Solve for x: 3x - 5 = 10",
+      "question_type": "mcq", "check_expr": "equals 5",
+      "expected_reasoning": "Add 5 to both sides (3x = 15), then divide by 3 (x = 5).",
+      "solution_explanation": "3(5) - 5 = 10, so x = 5.",
+      "hint": "Add 5 to both sides first.",
+      "visual_model_key": "algebra", "visual_config": {"a": 3, "b": -5, "c": 10},
+      "options": [
+        {"key": "A", "label": "5", "value": "5", "is_correct": true},
+        {"key": "B", "label": "3", "value": "3", "is_correct": false},
+        {"key": "C", "label": "15", "value": "15", "is_correct": false}
+      ]
+    },
+    {
+      "code": "GEO-7-01", "topic_slug": "c7-geometry", "concept_code": "G2", "grade_level": 7, "difficulty": "easy",
+      "stem": "Two angles are supplementary. One measures 115°. What is the other?",
+      "question_type": "mcq", "check_expr": "text 65°",
+      "expected_reasoning": "Supplementary angles add up to 180°.",
+      "solution_explanation": "180° - 115° = 65°.",
+      "hint": "Supplementary angles sum to 180°.",
+      "visual_model_key": "geometry",
+      "options": [
+        {"key": "A", "label": "65°", "text": "65°", "is_correct": true},
+        {"key": "B", "label": "75°", "text": "75°", "is_correct": false},
+        {"key": "C", "label": "25°", "text": "25°", "is_correct": false}
+      ]
+    },
+    {
+      "code": "GEO-7-02", "topic_slug": "c7-geometry", "concept_code": "G2", "grade_level": 7, "difficulty": "easy",
+      "stem": "When two straight lines intersect, one angle is 72°. What is the vertically opposite angle?",
+      "question_type": "mcq", "check_expr": "text 72°",
+      "expected_reasoning": "Vertically opposite angles are always equal.",
+      "solution_explanation": "The opposite angle across the intersection also measures 72°.",
+      "hint": "Opposite angles formed by crossing lines match.",
+      "visual_model_key": "geometry",
+      "options": [
+        {"key": "A", "label": "72°", "text": "72°", "is_correct": true},
+        {"key": "B", "label": "108°", "text": "108°", "is_correct": false},
+        {"key": "C", "label": "18°", "text": "18°", "is_correct": false}
+      ]
+    },
+    {
+      "code": "DAT-7-01", "topic_slug": "c7-data-handling", "concept_code": "DA2", "grade_level": 7, "difficulty": "medium",
+      "stem": "Find the mean of 4, 6, 8, and 10.",
+      "question_type": "mcq", "check_expr": "equals 7",
+      "expected_reasoning": "Sum = 28; divide by 4 values to get 7.",
+      "solution_explanation": "(4 + 6 + 8 + 10) ÷ 4 = 28 ÷ 4 = 7.",
+      "hint": "Add all four numbers and divide by 4.",
+      "visual_model_key": "ratios",
+      "options": [
+        {"key": "A", "label": "7", "value": "7", "is_correct": true},
+        {"key": "B", "label": "6", "value": "6", "is_correct": false},
+        {"key": "C", "label": "28", "value": "28", "is_correct": false}
+      ]
+    },
+    {
+      "code": "DAT-7-02", "topic_slug": "c7-data-handling", "concept_code": "DA2", "grade_level": 7, "difficulty": "easy",
+      "stem": "Find the median of 2, 5, 9, 12, 15.",
+      "question_type": "mcq", "check_expr": "equals 9",
+      "expected_reasoning": "The values are already ordered; the middle (3rd) value is 9.",
+      "solution_explanation": "With 5 sorted numbers, the median is the 3rd value: 9.",
+      "hint": "Pick the middle value of the sorted list.",
+      "visual_model_key": "ratios",
+      "options": [
+        {"key": "A", "label": "9", "value": "9", "is_correct": true},
+        {"key": "B", "label": "12", "value": "12", "is_correct": false},
+        {"key": "C", "label": "5", "value": "5", "is_correct": false}
+      ]
+    },
+    {
+      "code": "RNO-8-01", "topic_slug": "c8-rational-numbers", "concept_code": "RN1", "grade_level": 8, "difficulty": "medium",
+      "stem": "What is the multiplicative inverse (reciprocal) of -3/5?",
+      "question_type": "mcq", "check_expr": "equals -5/3",
+      "expected_reasoning": "(-3/5) × (-5/3) = 1, keeping the negative sign and flipping numerator/denominator.",
+      "solution_explanation": "The reciprocal keeps the sign and flips the fraction: -5/3.",
+      "hint": "Find the fraction that multiplies with -3/5 to give +1.",
+      "visual_model_key": "fractions",
+      "options": [
+        {"key": "A", "label": "-5/3", "value": "-5/3", "is_correct": true},
+        {"key": "B", "label": "3/5", "value": "3/5", "is_correct": false},
+        {"key": "C", "label": "5/3", "value": "5/3", "is_correct": false}
+      ]
+    },
+    {
+      "code": "RNO-8-02", "topic_slug": "c8-rational-numbers", "concept_code": "RN1", "grade_level": 8, "difficulty": "medium",
+      "stem": "Compute (-2/3) × (3/4).",
+      "question_type": "mcq", "check_expr": "equals -1/2",
+      "expected_reasoning": "Cancel the common factor 3 and multiply: -2/4 simplifies to -1/2.",
+      "solution_explanation": "(-2 × 3) / (3 × 4) = -6/12 = -1/2.",
+      "hint": "Multiply tops and bottoms, keep the negative sign, then simplify.",
+      "visual_model_key": "fractions",
+      "options": [
+        {"key": "A", "label": "-1/2", "value": "-1/2", "is_correct": true},
+        {"key": "B", "label": "1/2", "value": "1/2", "is_correct": false},
+        {"key": "C", "label": "-5/7", "value": "-5/7", "is_correct": false}
+      ]
+    },
+    {
+      "code": "EQN-8-01", "topic_slug": "c8-linear-equations", "concept_code": "A3", "grade_level": 8, "difficulty": "hard",
+      "stem": "Solve: 4x - 7 = 2x + 5",
+      "question_type": "mcq", "check_expr": "equals 6",
+      "expected_reasoning": "Subtract 2x (2x - 7 = 5), add 7 (2x = 12), divide by 2 (x = 6).",
+      "solution_explanation": "Check: 4(6)-7 = 17 and 2(6)+5 = 17, so x = 6.",
+      "hint": "Move x terms to one side and constant numbers to the other.",
+      "visual_model_key": "algebra", "visual_config": {"a": 2, "b": -7, "c": 5},
+      "options": [
+        {"key": "A", "label": "6", "value": "6", "is_correct": true},
+        {"key": "B", "label": "1", "value": "1", "is_correct": false},
+        {"key": "C", "label": "12", "value": "12", "is_correct": false}
+      ]
+    },
+    {
+      "code": "EQN-8-02", "topic_slug": "c8-linear-equations", "concept_code": "A3", "grade_level": 8, "difficulty": "medium",
+      "stem": "Solve: 5(x - 2) = 15",
+      "question_type": "mcq", "check_expr": "equals 5",
+      "expected_reasoning": "Divide both sides by 5 to get x - 2 = 3, then add 2 to get x = 5.",
+      "solution_explanation": "5(5 - 2) = 5(3) = 15, so x = 5.",
+      "hint": "Divide both sides by 5 or distribute 5 to both terms inside.",
+      "visual_model_key": "algebra",
+      "options": [
+        {"key": "A", "label": "5", "value": "5", "is_correct": true},
+        {"key": "B", "label": "3", "value": "3", "is_correct": false},
+        {"key": "C", "label": "1", "value": "1", "is_correct": false}
+      ]
+    },
+    {
+      "code": "EXP-8-01", "topic_slug": "c8-exponents", "concept_code": "E1", "grade_level": 8, "difficulty": "medium",
+      "stem": "Evaluate 2^3 × 2^2.",
+      "question_type": "mcq", "check_expr": "equals 32",
+      "expected_reasoning": "With the same base, add exponents: 2^(3+2) = 2^5 = 32.",
+      "solution_explanation": "8 × 4 = 32, which equals 2^5.",
+      "hint": "When multiplying powers with the same base, add the exponents.",
+      "visual_model_key": "algebra",
+      "options": [
+        {"key": "A", "label": "32 (2^5)", "value": "32", "is_correct": true},
+        {"key": "B", "label": "64 (2^6)", "value": "64", "is_correct": false, "misconception_code": "EXP-M01"},
+        {"key": "C", "label": "12", "value": "12", "is_correct": false}
+      ]
+    },
+    {
+      "code": "EXP-8-02", "topic_slug": "c8-exponents", "concept_code": "E1", "grade_level": 8, "difficulty": "easy",
+      "stem": "What is the value of 5^0?",
+      "question_type": "mcq", "check_expr": "equals 1",
+      "expected_reasoning": "Any non-zero number raised to the power 0 equals 1.",
+      "solution_explanation": "5^1 ÷ 5^1 = 5^(1-1) = 5^0 = 1.",
+      "hint": "Think of 5 ÷ 5 using exponent rules.",
+      "visual_model_key": "algebra",
+      "options": [
+        {"key": "A", "label": "1", "value": "1", "is_correct": true},
+        {"key": "B", "label": "0", "value": "0", "is_correct": false},
+        {"key": "C", "label": "5", "value": "5", "is_correct": false}
+      ]
+    },
+    {
+      "code": "SQ-8-01", "topic_slug": "c8-squares-roots", "concept_code": "SR1", "grade_level": 8, "difficulty": "easy",
+      "stem": "What is the positive square root of 144?",
+      "question_type": "mcq", "check_expr": "equals 12",
+      "expected_reasoning": "12 × 12 = 144.",
+      "solution_explanation": "√144 = 12 because 12 squared is 144.",
+      "hint": "Which positive integer times itself equals 144?",
+      "visual_model_key": "geometry",
+      "options": [
+        {"key": "A", "label": "12", "value": "12", "is_correct": true},
+        {"key": "B", "label": "72", "value": "72", "is_correct": false, "misconception_code": "SQ-M01"},
+        {"key": "C", "label": "14", "value": "14", "is_correct": false}
+      ]
+    },
+    {
+      "code": "SQ-8-02", "topic_slug": "c8-squares-roots", "concept_code": "SR1", "grade_level": 8, "difficulty": "medium",
+      "stem": "What is (-7)^2?",
+      "question_type": "mcq", "check_expr": "equals 49",
+      "expected_reasoning": "Multiplying two negative numbers gives a positive product: (-7) × (-7) = 49.",
+      "solution_explanation": "(-7)^2 = (-7) × (-7) = 49.",
+      "hint": "A negative times a negative is positive.",
+      "visual_model_key": "integers",
+      "options": [
+        {"key": "A", "label": "49", "value": "49", "is_correct": true},
+        {"key": "B", "label": "-49", "value": "-49", "is_correct": false},
+        {"key": "C", "label": "-14", "value": "-14", "is_correct": false}
+      ]
+    },
+    {
+      "code": "ALG-8-01", "topic_slug": "c8-algebraic-expressions", "concept_code": "A4", "grade_level": 8, "difficulty": "hard",
+      "stem": "Expand the identity (x + 3)^2.",
+      "question_type": "mcq", "check_expr": "text x^2 + 6x + 9",
+      "expected_reasoning": "Multiply (x + 3)(x + 3) = x^2 + 3x + 3x + 9 = x^2 + 6x + 9.",
+      "solution_explanation": "Using (a + b)^2 = a^2 + 2ab + b^2 gives x^2 + 6x + 9.",
+      "hint": "Write (x + 3)(x + 3) and include the middle terms.",
+      "visual_model_key": "algebra",
+      "options": [
+        {"key": "A", "label": "x^2 + 6x + 9", "text": "x^2 + 6x + 9", "is_correct": true},
+        {"key": "B", "label": "x^2 + 9", "text": "x^2 + 9", "is_correct": false, "misconception_code": "ALG-M03"},
+        {"key": "C", "label": "x^2 + 3x + 9", "text": "x^2 + 3x + 9", "is_correct": false}
+      ]
+    },
+    {
+      "code": "ALG-8-02", "topic_slug": "c8-algebraic-expressions", "concept_code": "A4", "grade_level": 8, "difficulty": "medium",
+      "stem": "Expand 2x(x + 4).",
+      "question_type": "mcq", "check_expr": "text 2x^2 + 8x",
+      "expected_reasoning": "Distribute 2x to both terms: 2x·x + 2x·4 = 2x^2 + 8x.",
+      "solution_explanation": "2x(x + 4) = 2x^2 + 8x.",
+      "hint": "Multiply 2x by x and also by 4.",
+      "visual_model_key": "algebra",
+      "options": [
+        {"key": "A", "label": "2x^2 + 8x", "text": "2x^2 + 8x", "is_correct": true},
+        {"key": "B", "label": "2x^2 + 4", "text": "2x^2 + 4", "is_correct": false},
+        {"key": "C", "label": "2x + 8", "text": "2x + 8", "is_correct": false}
+      ]
+    },
+    {
+      "code": "GEO-8-01", "topic_slug": "c8-geometry", "concept_code": "G2", "grade_level": 8, "difficulty": "easy",
+      "stem": "What is the sum of the interior angles of a quadrilateral?",
+      "question_type": "mcq", "check_expr": "text 360°",
+      "expected_reasoning": "A diagonal splits a quadrilateral into two triangles: 2 × 180° = 360°.",
+      "solution_explanation": "Every quadrilateral has interior angles summing to 360°.",
+      "hint": "Split the quadrilateral into two triangles.",
+      "visual_model_key": "geometry",
+      "options": [
+        {"key": "A", "label": "360°", "text": "360°", "is_correct": true},
+        {"key": "B", "label": "180°", "text": "180°", "is_correct": false},
+        {"key": "C", "label": "270°", "text": "270°", "is_correct": false}
+      ]
+    },
+    {
+      "code": "GEO-8-02", "topic_slug": "c8-geometry", "concept_code": "G3", "grade_level": 8, "difficulty": "easy",
+      "stem": "How many faces does a square pyramid have in total?",
+      "question_type": "mcq", "check_expr": "equals 5",
+      "expected_reasoning": "1 square base plus 4 triangular side faces equals 5 faces.",
+      "solution_explanation": "A square pyramid has 5 faces, 8 edges, and 5 vertices.",
+      "hint": "Rotate the 3D square pyramid model to count the base and sides.",
+      "visual_model_key": "geometry", "visual_config": {"shape": "pyramid"},
+      "options": [
+        {"key": "A", "label": "5", "value": "5", "is_correct": true},
+        {"key": "B", "label": "4", "value": "4", "is_correct": false},
+        {"key": "C", "label": "6", "value": "6", "is_correct": false}
+      ]
+    },
+    {
+      "code": "MEN-8-01", "topic_slug": "c8-mensuration", "concept_code": "G3", "grade_level": 8, "difficulty": "medium",
+      "stem": "What is the volume of a cuboid with length 4 cm, width 3 cm, and height 5 cm?",
+      "question_type": "mcq", "check_expr": "text 60 cm³",
+      "expected_reasoning": "Volume = length × width × height = 4 × 3 × 5 = 60 cm³.",
+      "solution_explanation": "The cuboid holds 4 × 3 × 5 = 60 unit cubes (60 cm³).",
+      "hint": "Multiply length, width, and height together.",
+      "visual_model_key": "geometry", "visual_config": {"shape": "cuboid", "length": 4, "width": 3, "height": 5},
+      "options": [
+        {"key": "A", "label": "60 cm³", "text": "60 cm³", "is_correct": true},
+        {"key": "B", "label": "12 cm³", "text": "12 cm³", "is_correct": false, "misconception_code": "MEN-M01"},
+        {"key": "C", "label": "94 cm³", "text": "94 cm³", "is_correct": false}
+      ]
+    },
+    {
+      "code": "MEN-8-02", "topic_slug": "c8-mensuration", "concept_code": "G3", "grade_level": 8, "difficulty": "medium",
+      "stem": "What is the total surface area of a cube with edge length 3 cm?",
+      "question_type": "mcq", "check_expr": "text 54 cm²",
+      "expected_reasoning": "A cube has 6 equal square faces, each of area 3 × 3 = 9 cm², so 6 × 9 = 54 cm².",
+      "solution_explanation": "Surface area = 6 × side² = 6 × 9 = 54 cm².",
+      "hint": "Find the area of one face, then multiply by 6 faces.",
+      "visual_model_key": "geometry", "visual_config": {"shape": "cube", "length": 3, "width": 3, "height": 3},
+      "options": [
+        {"key": "A", "label": "54 cm²", "text": "54 cm²", "is_correct": true},
+        {"key": "B", "label": "27 cm²", "text": "27 cm²", "is_correct": false},
+        {"key": "C", "label": "36 cm²", "text": "36 cm²", "is_correct": false}
+      ]
+    },
+    {
+      "code": "DAT-8-01", "topic_slug": "c8-data-handling", "concept_code": "DA2", "grade_level": 8, "difficulty": "easy",
+      "stem": "What is the probability of rolling an even number on a fair 6-sided die?",
+      "question_type": "mcq", "check_expr": "equals 1/2",
+      "expected_reasoning": "There are 3 even outcomes (2, 4, 6) out of 6 total outcomes: 3/6 = 1/2.",
+      "solution_explanation": "3/6 simplifies to 1/2.",
+      "hint": "Count how many sides are even out of 6.",
+      "visual_model_key": "ratios",
+      "options": [
+        {"key": "A", "label": "1/2", "value": "1/2", "is_correct": true},
+        {"key": "B", "label": "1/3", "value": "1/3", "is_correct": false},
+        {"key": "C", "label": "1/6", "value": "1/6", "is_correct": false}
+      ]
+    },
+    {
+      "code": "DAT-8-02", "topic_slug": "c8-data-handling", "concept_code": "DA2", "grade_level": 8, "difficulty": "easy",
+      "stem": "Find the range of the data set: 12, 7, 19, 10, 15.",
+      "question_type": "mcq", "check_expr": "equals 12",
+      "expected_reasoning": "Range = maximum - minimum = 19 - 7 = 12.",
+      "solution_explanation": "The highest value is 19 and the lowest is 7, so range = 12.",
+      "hint": "Subtract the smallest value from the largest value.",
+      "visual_model_key": "ratios",
+      "options": [
+        {"key": "A", "label": "12", "value": "12", "is_correct": true},
+        {"key": "B", "label": "19", "value": "19", "is_correct": false},
+        {"key": "C", "label": "7", "value": "7", "is_correct": false}
+      ]
+    }
+  ]
+}

@@ -8,11 +8,11 @@ import httpx
 from backend.app.config import Settings
 from backend.app.content.loader import ContentBundle
 from backend.app.engine.aggregate import aggregate_evidence
-from backend.app.engine.clauses import find_clause_for_offset, split_clauses
+from backend.app.engine.clauses import split_clauses
 from backend.app.engine.cues import AcceptedSpan, scan_rule_cues
 from backend.app.engine.grounding import ground_verifier_span
 from backend.app.engine.language import has_devanagari
-from backend.app.engine.negation import is_negated_in_clause
+from backend.app.engine.negation import is_span_negated
 from backend.app.engine.redaction import redact
 from backend.app.engine.safety import check_safety
 from backend.app.errors import ApiError
@@ -214,8 +214,13 @@ def run_diagnosis(
                         verifier_ungrounded.add(cid)
                         continue
                     start, end, matched_text = grounded
-                    clause = find_clause_for_offset(clauses, start)
-                    if clause is not None and is_negated_in_clause(clause, start, end):
+                    clause_idx = next(
+                        (i for i, cl in enumerate(clauses) if cl.start <= start < cl.end),
+                        None,
+                    )
+                    if clause_idx is not None and is_span_negated(
+                        redacted_text, clauses, clause_idx, start, end
+                    ):
                         negated_ids.add(cid)
                         continue
                     accepted_spans.append(

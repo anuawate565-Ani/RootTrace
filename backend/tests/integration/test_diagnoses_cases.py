@@ -301,8 +301,8 @@ def test_error_envelopes_422_413_429(tmp_path: Path) -> None:
     assert r413.status_code == 413
     assert r413.json()["error"]["code"] == "payload_too_large"
 
-    # 429 rate limit (> 20/min)
-    for _ in range(20):
+    # 429 rate limit (> 30/min per IP for shared school NAT tolerance)
+    for _ in range(30):
         ok = client.post("/api/v1/diagnoses", json={"item_id": "D01", "option_id": "B"})
         assert ok.status_code == 200
     r429 = client.post("/api/v1/diagnoses", json={"item_id": "D01", "option_id": "B"})

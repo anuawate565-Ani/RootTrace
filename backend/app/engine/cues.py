@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import Literal
 
 from backend.app.content.models import CompiledCue
-from backend.app.engine.clauses import Clause, find_clause_for_offset
+from backend.app.engine.clauses import Clause
 from backend.app.engine.grounding import verify_rule_span
-from backend.app.engine.negation import is_negated_in_clause
+from backend.app.engine.negation import is_span_negated
 
 
 @dataclass(frozen=True)
@@ -25,13 +25,20 @@ class CueScanResult:
     negated_misconceptions: set[str]
 
 
+def _find_clause_index(clauses: list[Clause], offset: int) -> int | None:
+    for idx, clause in enumerate(clauses):
+        if clause.start <= offset < clause.end:
+            return idx
+    return None
+
+
 def scan_rule_cues(
     redacted: str,
     clauses: list[Clause],
     candidates: set[str],
     cues: list[CompiledCue],
 ) -> CueScanResult:
-    """Match candidate misconception cues and filter out clause-negated matches."""
+    """Match candidate misconception cues and filter out clause/meta-negated matches."""
     accepted: list[AcceptedSpan] = []
     negated: set[str] = set()
 
@@ -43,8 +50,10 @@ def scan_rule_cues(
             quote = match.group(0)
             if not verify_rule_span(redacted, start, end, quote):
                 continue
-            clause = find_clause_for_offset(clauses, start)
-            if clause is not None and is_negated_in_clause(clause, start, end):
+            clause_idx = _find_clause_index(clauses, start)
+            if clause_idx is not None and is_span_negated(
+                redacted, clauses, clause_idx, start, end
+            ):
                 negated.add(cue.misconception_id)
                 continue
             accepted.append(

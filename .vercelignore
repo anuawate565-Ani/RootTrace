@@ -3,6 +3,8 @@
 .env
 .env.*
 !.env.example
+data/
+test-results/
 __pycache__/
 *.py[cod]
 *.egg-info/

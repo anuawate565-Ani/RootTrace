@@ -31,9 +31,21 @@ export function mapErrorMessage(err: unknown): string {
   return "Something went wrong while contacting the server. Please try again.";
 }
 
+function getCsrfToken(): string | null {
+  if (typeof document === "undefined") return null;
+  const match = document.cookie.match(/(?:^|;\s*)rt_csrf=([^;]+)/);
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+  const method = (init?.method ?? "GET").toUpperCase();
+  const isUnsafe = method === "POST" || method === "PUT" || method === "PATCH" || method === "DELETE";
+  const csrf = isUnsafe ? getCsrfToken() : null;
   const resp = await fetch(url, {
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...(csrf ? { "X-CSRF-Token": csrf } : {}),
+    },
     ...init,
   });
   if (!resp.ok) {

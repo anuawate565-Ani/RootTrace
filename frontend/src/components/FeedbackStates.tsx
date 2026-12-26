@@ -31,3 +31,14 @@ export function EmptyState({
     </div>
   );
 }
+
+export function ErrorState({ message }: { message: string }) {
+  return (
+    <div
+      role="alert"
+      className="rt-card rounded-2xl border-rose-400/50 bg-rose-950/50 p-6 text-sm text-rose-100"
+    >
+      {message}
+    </div>
+  );
+}

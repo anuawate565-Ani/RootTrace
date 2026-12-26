@@ -49,6 +49,15 @@ class Settings(BaseSettings):
     frontend_dist_dir: Path = _REPO_ROOT / "frontend" / "dist"
     content_dir: Path = _REPO_ROOT / "content"
     reviews_dir: Path = _REPO_ROOT / "docs" / "REVIEWS"
+    catalog_dir: Path = _REPO_ROOT / "content" / "catalog"
+
+    database_url: str = f"sqlite:///{(_REPO_ROOT / 'data' / 'roottrace.db').as_posix()}"
+    auth_secret_key: str = ""
+    auth_token_ttl_minutes: int = 720
+    allowed_origins: str = ""
+    seed_demo_data: bool = True
+    auto_create_schema: bool = True
+    max_body_bytes: int = 16384
 
     @model_validator(mode="after")
     def validate_production_llm_gate(self) -> Settings:

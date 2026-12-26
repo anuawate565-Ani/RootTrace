@@ -12,3 +12,7 @@ frontend/playwright-report/
 test-results/
 *.tsbuildinfo
 .env
+data/
+*.db
+*.db-journal
+*.sqlite*

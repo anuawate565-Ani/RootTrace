@@ -23,10 +23,10 @@ def split_clauses(text: str) -> list[Clause]:
     for match in _BOUNDARY_RE.finditer(text):
         seg_start = cursor
         seg_end = match.start()
-        if seg_end > seg_start:
+        if seg_end > seg_start and text[seg_start:seg_end].strip():
             clauses.append(Clause(start=seg_start, end=seg_end, text=text[seg_start:seg_end]))
         cursor = match.end()
-    if cursor < len(text):
+    if cursor < len(text) and text[cursor:].strip():
         clauses.append(Clause(start=cursor, end=len(text), text=text[cursor:]))
     return clauses
 
