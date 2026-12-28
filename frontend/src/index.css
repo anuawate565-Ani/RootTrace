@@ -64,3 +64,14 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .practice-tree {
+    transform-origin: 50% 80%;
+    animation: practice-grow 550ms ease-out;
+  }
+}
+@keyframes practice-grow {
+  from { transform: scale(.86); opacity: .5; }
+  to { transform: scale(1); opacity: 1; }
+}
