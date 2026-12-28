@@ -29,6 +29,7 @@ from backend.app.db.models import (
 )
 from backend.app.db.session import get_db
 from backend.app.errors import ApiError
+from backend.app.growth import practice_growth
 
 router = APIRouter(prefix="/student", tags=["student"])
 
@@ -186,7 +187,12 @@ async def get_dashboard(
         .order_by(desc(AchievementRecord.earned_at))
     ).all()
 
+    practice_times = [a.created_at for a in all_attempts if a.is_correct is not None]
+    practice_times.extend(
+        db.scalars(select(ExerciseAttempt.created_at).where(ExerciseAttempt.student_id == user.id))
+    )
     return {
+        "growth": practice_growth(practice_times, datetime.now(UTC)),
         "welcome_name": user.display_name,
         "is_demo": user.is_demo,
         "summary": {

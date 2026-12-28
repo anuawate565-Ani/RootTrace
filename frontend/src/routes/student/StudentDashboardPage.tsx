@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { PracticeTree } from "./PracticeTree";
 import { ErrorState, LoadingState } from "../../components/FeedbackStates";
 import { StatusBadge } from "../../components/StatusBadge";
 import { mapErrorMessage } from "../../lib/api";
@@ -217,6 +218,9 @@ export function StudentDashboardPage() {
         </div>
       </section>
 
+      {dashboard.growth && (tab === "overview" || tab === "progress") && (
+        <PracticeTree growth={dashboard.growth} onPractice={() => setTab("learn")} />
+      )}
       {tab === "overview" ? (
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-4">
