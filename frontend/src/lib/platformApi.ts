@@ -179,6 +179,7 @@ export interface CatalogExerciseView {
 }
 
 export interface StudentDashboardData {
+  growth?: { days: number; streak: number; best: number; today: boolean };
   welcome_name: string;
   is_demo: boolean;
   summary: {
